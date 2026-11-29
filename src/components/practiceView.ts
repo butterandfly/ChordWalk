@@ -1,0 +1,548 @@
+import { LayoutMode, synth, model } from '@coderline/alphatab';
+import type { NodePage } from '../types/curriculum';
+import { getSharedPracticePlayer } from '../utils/practicePlayerPool';
+
+type PracticePage = Extract<NodePage, { kind: 'practice' }>;
+
+export interface PracticeViewOptions {
+  container: HTMLElement;
+  page: PracticePage;
+  isCompleted: boolean;
+  onToggleTodo: (todoId: string) => void;
+  onPrevPage?: () => void;
+  onNextPage?: () => void;
+  hideHeader?: boolean;
+  hideTodoFooter?: boolean;
+}
+
+const baseUrl = import.meta.env.BASE_URL;
+const SOUNDFONT_URL = `${baseUrl}soundfont/chordwalk-band.sf2`;
+
+function formatTime(ms: number): string {
+  const totalSeconds = Math.max(0, Math.floor(ms / 1000));
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+  return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+}
+
+export function mountPracticeView(options: PracticeViewOptions): {
+  destroy: () => void;
+  updateCompleted: (completed: boolean) => void;
+} {
+  const { container, page, onToggleTodo, onPrevPage, onNextPage, hideHeader, hideTodoFooter } =
+    options;
+  let completed = options.isCompleted;
+  let currentSpeed = page.defaultSpeed;
+  let metronomeOn = Boolean(page.defaultMetronome);
+  let countInOn = Boolean(page.defaultCountIn);
+  let loopOn = false;
+  let pianoMuted = false;
+  let drawerOpen = false;
+  let visibleTrackIndices = new Set<number>();
+  let muteButtonsByTrack = new Map<number, HTMLButtonElement>();
+  let destroyed = false;
+
+  const effectiveBpm = () => Math.round(page.baseBpm * currentSpeed);
+
+  container.innerHTML = `
+    <div class="practice-layout">
+      ${
+        hideHeader
+          ? ''
+          : `<div class="practice-header-strip">
+        <div class="practice-meta">
+          <strong class="practice-version-title">${page.versionLabel}</strong>
+          <span class="bpm-pill" data-bpm-pill>${effectiveBpm()} BPM</span>
+        </div>
+        ${page.description ? `<p class="practice-caption">${page.description}</p>` : ''}
+      </div>`
+      }
+
+      <div class="score-stage-slot"></div>
+
+      <section class="transport-dock transport-dock-clean" aria-label="乐谱播放控制栏">
+        <div class="transport-group-left">
+          <button type="button" class="btn btn-primary btn-play" disabled>
+            <span class="play-label">加载音源…</span>
+          </button>
+          <button type="button" class="btn btn-icon btn-stop" disabled title="回到开头" aria-label="回到开头">↺</button>
+          <span class="time-readout">00:00 / 00:00</span>
+        </div>
+
+        <div class="transport-group-right">
+          <button type="button" class="btn btn-toggle btn-countin" aria-pressed="${countInOn}">
+            预备拍
+          </button>
+          <button type="button" class="btn btn-toggle btn-metronome" aria-pressed="${metronomeOn}">
+            节拍器
+          </button>
+          ${
+            page.showPianoToggle
+              ? `<button type="button" class="btn btn-piano-mute" aria-pressed="false" title="打开或关闭钢琴音轨">🎹 钢琴：开</button>`
+              : ''
+          }
+          <button type="button" class="btn btn-settings-open" aria-expanded="false" title="更多乐谱设置">
+            ⚙ 设置
+          </button>
+        </div>
+      </section>
+
+      ${
+        hideTodoFooter
+          ? ''
+          : `<footer class="single-todo-bar${completed ? ' is-done' : ''}" aria-label="本页打卡与翻页">
+        <label class="todo-check-label">
+          <input type="checkbox" class="todo-checkbox" ${completed ? 'checked' : ''} />
+          <div class="todo-text">
+            <div class="todo-title">${page.todo.title}</div>
+            ${page.todo.detail ? `<div class="todo-detail">${page.todo.detail}</div>` : ''}
+          </div>
+        </label>
+        <div class="page-nav-buttons">
+          <button type="button" class="btn btn-page-nav btn-prev-step"${onPrevPage ? '' : ' disabled'}>← 上一页</button>
+          <button type="button" class="btn btn-page-nav btn-next-step"${onNextPage ? '' : ' disabled'}>下一页 →</button>
+        </div>
+      </footer>`
+      }
+
+      <div class="sheet-backdrop" hidden></div>
+      <aside class="settings-drawer" aria-label="乐谱设置与混音台" hidden>
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-header">
+          <h3>乐谱设置</h3>
+          <button type="button" class="btn btn-ghost btn-settings-close">完成</button>
+        </div>
+
+        <div class="sheet-body">
+          <div class="sheet-section">
+            <div class="sheet-section-title"><span>播放与显示</span></div>
+            <div class="sheet-display-grid">
+              <label class="field-inline">
+                <span>速度</span>
+                <select class="select-control speed-select" aria-label="播放速度">
+                  <option value="0.5"${currentSpeed === 0.5 ? ' selected' : ''}>50% (${Math.round(page.baseBpm * 0.5)} BPM)</option>
+                  <option value="0.75"${currentSpeed === 0.75 ? ' selected' : ''}>75% (${Math.round(page.baseBpm * 0.75)} BPM)</option>
+                  <option value="0.9"${currentSpeed === 0.9 ? ' selected' : ''}>90% (${Math.round(page.baseBpm * 0.9)} BPM)</option>
+                  <option value="1"${currentSpeed === 1 ? ' selected' : ''}>100% (${page.baseBpm} BPM)</option>
+                  <option value="1.15"${currentSpeed === 1.15 ? ' selected' : ''}>115% (${Math.round(page.baseBpm * 1.15)} BPM)</option>
+                </select>
+              </label>
+
+              <label class="field-inline">
+                <span>布局</span>
+                <select class="select-control layout-select" aria-label="乐谱布局">
+                  <option value="page" selected>分页视图</option>
+                  <option value="horizontal">横向滚动</option>
+                </select>
+              </label>
+
+              <label class="field-inline">
+                <span>缩放</span>
+                <select class="select-control zoom-select" aria-label="乐谱缩放">
+                  <option value="0.8">80%</option>
+                  <option value="0.95">95%</option>
+                  <option value="1" selected>100%</option>
+                  <option value="1.15">115%</option>
+                </select>
+              </label>
+
+              <button type="button" class="btn btn-toggle btn-loop" aria-pressed="false">
+                循环播放
+              </button>
+            </div>
+          </div>
+
+          <div class="sheet-section">
+            <div class="sheet-section-title">
+              <span>声部混音</span>
+              <button type="button" class="btn btn-ghost btn-show-all-tracks">全部显示</button>
+            </div>
+            <div class="track-list"></div>
+          </div>
+
+          <details class="tex-inspector">
+            <summary>查看 / 临时编辑 alphaTex 源码</summary>
+            <textarea class="tex-editor" spellcheck="false" aria-label="alphaTex 源码"></textarea>
+            <div class="tex-actions">
+              <button type="button" class="btn btn-primary btn-apply-tex">重新渲染</button>
+              <button type="button" class="btn btn-reset-tex">恢复默认</button>
+            </div>
+            <p class="tex-error" hidden></p>
+          </details>
+        </div>
+      </aside>
+    </div>
+  `;
+
+  const bpmPill = container.querySelector<HTMLSpanElement>('[data-bpm-pill]');
+  const stageSlot = container.querySelector('.score-stage-slot') as HTMLDivElement;
+
+  const singleTodoBar = container.querySelector<HTMLElement>('.single-todo-bar');
+  const todoCheckbox = container.querySelector<HTMLInputElement>('.todo-checkbox');
+  const prevStepBtn = container.querySelector<HTMLButtonElement>('.btn-prev-step');
+  const nextStepBtn = container.querySelector<HTMLButtonElement>('.btn-next-step');
+
+  const playBtn = container.querySelector('.btn-play') as HTMLButtonElement;
+  const playLabel = container.querySelector('.play-label') as HTMLSpanElement;
+  const stopBtn = container.querySelector('.btn-stop') as HTMLButtonElement;
+  const timeReadout = container.querySelector('.time-readout') as HTMLSpanElement;
+  const countInBtn = container.querySelector('.btn-countin') as HTMLButtonElement;
+  const metronomeBtn = container.querySelector('.btn-metronome') as HTMLButtonElement;
+  const pianoMuteBtn = container.querySelector<HTMLButtonElement>('.btn-piano-mute');
+  const settingsOpenBtn = container.querySelector('.btn-settings-open') as HTMLButtonElement;
+
+  const sheetBackdrop = container.querySelector('.sheet-backdrop') as HTMLDivElement;
+  const settingsDrawer = container.querySelector('.settings-drawer') as HTMLElement;
+  const settingsCloseBtn = container.querySelector('.btn-settings-close') as HTMLButtonElement;
+  const speedSelect = container.querySelector('.speed-select') as HTMLSelectElement;
+  const layoutSelect = container.querySelector('.layout-select') as HTMLSelectElement;
+  const zoomSelect = container.querySelector('.zoom-select') as HTMLSelectElement;
+  const loopBtn = container.querySelector('.btn-loop') as HTMLButtonElement;
+  const showAllTracksBtn = container.querySelector('.btn-show-all-tracks') as HTMLButtonElement;
+  const trackListEl = container.querySelector('.track-list') as HTMLDivElement;
+
+  const texEditor = container.querySelector('.tex-editor') as HTMLTextAreaElement;
+  const applyTexBtn = container.querySelector('.btn-apply-tex') as HTMLButtonElement;
+  const resetTexBtn = container.querySelector('.btn-reset-tex') as HTMLButtonElement;
+  const texErrorEl = container.querySelector('.tex-error') as HTMLParagraphElement;
+
+  texEditor.value = page.tex;
+
+  const shared = getSharedPracticePlayer(SOUNDFONT_URL);
+  const { api } = shared;
+  stageSlot.replaceWith(shared.stageEl);
+  shared.stageEl.scrollTop = 0;
+  shared.stageEl.scrollLeft = 0;
+
+  try {
+    api.stop();
+  } catch {
+    // Ignore stop errors if player isn't initialized yet
+  }
+  api.playbackRange = null;
+  api.settings.display.layoutMode = LayoutMode.Page;
+  api.settings.display.scale = 1.0;
+  api.updateSettings();
+
+  function syncPlayerDefaults(): void {
+    api.playbackSpeed = currentSpeed;
+    api.metronomeVolume = metronomeOn ? 1 : 0;
+    api.countInVolume = countInOn ? 1 : 0;
+    api.isLooping = loopOn;
+  }
+
+  function syncPianoMuteButton(): void {
+    if (!pianoMuteBtn) return;
+    pianoMuteBtn.setAttribute('aria-pressed', String(pianoMuted));
+    pianoMuteBtn.classList.toggle('is-muted', pianoMuted);
+    pianoMuteBtn.textContent = pianoMuted ? '🔇 钢琴：关' : '🎹 钢琴：开';
+  }
+
+  function applyPianoMute(muted: boolean): void {
+    pianoMuted = muted;
+    syncPianoMuteButton();
+    const score = api.score;
+    if (!score || score.tracks.length === 0) return;
+    const pianoTrack = score.tracks[0];
+    api.changeTrackMute([pianoTrack], muted);
+    const mixerBtn = muteButtonsByTrack.get(pianoTrack.index);
+    if (mixerBtn) {
+      mixerBtn.setAttribute('aria-pressed', String(muted));
+    }
+  }
+
+  function setDrawerVisible(open: boolean): void {
+    drawerOpen = open;
+    sheetBackdrop.hidden = !open;
+    settingsDrawer.hidden = !open;
+    settingsOpenBtn.setAttribute('aria-expanded', String(open));
+  }
+
+  function loadTex(source: string): void {
+    texErrorEl.hidden = true;
+    try {
+      api.tex(source);
+    } catch (err) {
+      texErrorEl.hidden = false;
+      texErrorEl.textContent = `解析 alphaTex 失败：${err instanceof Error ? err.message : String(err)}`;
+    }
+  }
+
+  function renderTrackList(score: model.Score, showAll = false): void {
+    trackListEl.innerHTML = '';
+    muteButtonsByTrack = new Map();
+    visibleTrackIndices = showAll
+      ? new Set(score.tracks.map((t) => t.index))
+      : new Set(score.tracks.length > 0 ? [score.tracks[0].index] : []);
+
+    for (const track of score.tracks) {
+      const isVisible = visibleTrackIndices.has(track.index);
+      const card = document.createElement('div');
+      card.className = `track-card${isVisible ? ' is-selected' : ''}`;
+
+      const topRow = document.createElement('div');
+      topRow.className = 'track-card-top';
+
+      const visLabel = document.createElement('label');
+      visLabel.className = 'track-visibility';
+
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.checked = isVisible;
+      checkbox.addEventListener('change', () => {
+        if (checkbox.checked) {
+          visibleTrackIndices.add(track.index);
+        } else if (visibleTrackIndices.size > 1) {
+          visibleTrackIndices.delete(track.index);
+        } else {
+          checkbox.checked = true;
+          return;
+        }
+        card.classList.toggle('is-selected', checkbox.checked);
+        const selected = score.tracks.filter((t) => visibleTrackIndices.has(t.index));
+        api.renderTracks(selected);
+      });
+
+      const nameSpan = document.createElement('span');
+      nameSpan.className = 'track-name';
+      nameSpan.textContent = track.name || `Track ${track.index + 1}`;
+      visLabel.append(checkbox, nameSpan);
+
+      const badges = document.createElement('div');
+      badges.className = 'track-badges';
+
+      const muteBtn = document.createElement('button');
+      muteBtn.type = 'button';
+      muteBtn.className = 'mini-btn is-mute';
+      muteBtn.textContent = 'M';
+      muteBtn.title = '静音';
+      muteBtn.setAttribute('aria-pressed', 'false');
+      muteButtonsByTrack.set(track.index, muteBtn);
+      muteBtn.addEventListener('click', () => {
+        const next = muteBtn.getAttribute('aria-pressed') !== 'true';
+        muteBtn.setAttribute('aria-pressed', String(next));
+        api.changeTrackMute([track], next);
+        if (track.index === 0) {
+          pianoMuted = next;
+          syncPianoMuteButton();
+        }
+      });
+
+      const soloBtn = document.createElement('button');
+      soloBtn.type = 'button';
+      soloBtn.className = 'mini-btn is-solo';
+      soloBtn.textContent = 'S';
+      soloBtn.title = '独奏';
+      soloBtn.setAttribute('aria-pressed', 'false');
+      soloBtn.addEventListener('click', () => {
+        const next = soloBtn.getAttribute('aria-pressed') !== 'true';
+        soloBtn.setAttribute('aria-pressed', String(next));
+        api.changeTrackSolo([track], next);
+      });
+
+      badges.append(muteBtn, soloBtn);
+      topRow.append(visLabel, badges);
+
+      const volumeRow = document.createElement('label');
+      volumeRow.className = 'track-volume-row';
+      const volText = document.createElement('span');
+      volText.textContent = '音量';
+      const volSlider = document.createElement('input');
+      volSlider.type = 'range';
+      volSlider.min = '0';
+      volSlider.max = '16';
+      volSlider.step = '1';
+      volSlider.value = String(track.playbackInfo.volume || 15);
+      volSlider.addEventListener('input', () => {
+        const baseVol = track.playbackInfo.volume || 15;
+        api.changeTrackVolume([track], Number(volSlider.value) / baseVol);
+      });
+      volumeRow.append(volText, volSlider);
+
+      card.append(topRow, volumeRow);
+      trackListEl.appendChild(card);
+    }
+  }
+
+  // alphaTab events (scoped to this view mount and unsubscribed on destroy)
+  const unsubscribers: Array<() => void> = [
+    api.error.on((err) => {
+      if (destroyed) return;
+      texErrorEl.hidden = false;
+      texErrorEl.textContent = `alphaTab 错误：${err.message}`;
+    }),
+
+    api.scoreLoaded.on((score) => {
+      if (destroyed) return;
+      api.changeTrackMute(score.tracks, false);
+      api.changeTrackSolo(score.tracks, false);
+      api.changeTrackVolume(score.tracks, 1);
+      renderTrackList(score, false);
+      if (score.tracks.length > 0) {
+        api.renderTracks([score.tracks[0]]);
+      }
+      if (pianoMuted) {
+        applyPianoMute(true);
+      }
+    }),
+
+    api.soundFontLoad.on((e) => {
+      if (destroyed || shared.isReady()) return;
+      if (e.total > 0) {
+        const pct = Math.min(100, Math.round((e.loaded / e.total) * 100));
+        playLabel.textContent = `加载音源 ${pct}%…`;
+      }
+    }),
+
+    api.playerReady.on(() => {
+      if (destroyed) return;
+      syncPlayerDefaults();
+      playBtn.disabled = false;
+      stopBtn.disabled = false;
+      playLabel.textContent = '▶ 播放';
+    }),
+
+    api.playerStateChanged.on((args) => {
+      if (destroyed) return;
+      const isPlaying = args.state === synth.PlayerState.Playing;
+      playLabel.textContent = isPlaying ? '⏸ 暂停' : '▶ 播放';
+    }),
+
+    api.playerPositionChanged.on((args) => {
+      if (destroyed) return;
+      timeReadout.textContent = `${formatTime(args.currentTime)} / ${formatTime(args.endTime)}`;
+    }),
+  ];
+
+  // UI listeners
+  if (todoCheckbox) {
+    todoCheckbox.addEventListener('change', () => {
+      onToggleTodo(page.todo.id);
+    });
+  }
+
+  if (prevStepBtn && onPrevPage) {
+    prevStepBtn.addEventListener('click', onPrevPage);
+  }
+
+  if (nextStepBtn && onNextPage) {
+    nextStepBtn.addEventListener('click', onNextPage);
+  }
+
+  playBtn.addEventListener('click', () => api.playPause());
+  stopBtn.addEventListener('click', () => api.stop());
+
+  countInBtn.addEventListener('click', () => {
+    countInOn = !countInOn;
+    countInBtn.setAttribute('aria-pressed', String(countInOn));
+    api.countInVolume = countInOn ? 1 : 0;
+  });
+
+  metronomeBtn.addEventListener('click', () => {
+    metronomeOn = !metronomeOn;
+    metronomeBtn.setAttribute('aria-pressed', String(metronomeOn));
+    api.metronomeVolume = metronomeOn ? 1 : 0;
+  });
+
+  if (pianoMuteBtn) {
+    pianoMuteBtn.addEventListener('click', () => {
+      applyPianoMute(!pianoMuted);
+    });
+  }
+
+  settingsOpenBtn.addEventListener('click', () => setDrawerVisible(!drawerOpen));
+  settingsCloseBtn.addEventListener('click', () => setDrawerVisible(false));
+  sheetBackdrop.addEventListener('click', () => setDrawerVisible(false));
+
+  speedSelect.addEventListener('change', () => {
+    currentSpeed = Number(speedSelect.value);
+    api.playbackSpeed = currentSpeed;
+    if (bpmPill) {
+      bpmPill.textContent = `${effectiveBpm()} BPM`;
+    }
+  });
+
+  loopBtn.addEventListener('click', () => {
+    loopOn = !loopOn;
+    loopBtn.setAttribute('aria-pressed', String(loopOn));
+    api.isLooping = loopOn;
+  });
+
+  layoutSelect.addEventListener('change', () => {
+    api.settings.display.layoutMode =
+      layoutSelect.value === 'horizontal' ? LayoutMode.Horizontal : LayoutMode.Page;
+    api.updateSettings();
+    api.render();
+  });
+
+  zoomSelect.addEventListener('change', () => {
+    api.settings.display.scale = Number(zoomSelect.value);
+    api.updateSettings();
+    api.render();
+  });
+
+  showAllTracksBtn.addEventListener('click', () => {
+    if (!api.score) return;
+    renderTrackList(api.score, true);
+    api.renderTracks(api.score.tracks);
+    if (pianoMuted) {
+      applyPianoMute(true);
+    }
+  });
+
+  applyTexBtn.addEventListener('click', () => loadTex(texEditor.value));
+  resetTexBtn.addEventListener('click', () => {
+    texEditor.value = page.tex;
+    loadTex(page.tex);
+  });
+
+  const onKeyDown = (e: KeyboardEvent) => {
+    if (e.code === 'Escape' && drawerOpen) {
+      setDrawerVisible(false);
+      return;
+    }
+    if (e.code === 'Space' && document.activeElement?.tagName !== 'TEXTAREA') {
+      e.preventDefault();
+      if (!playBtn.disabled) {
+        api.playPause();
+      }
+    }
+  };
+  window.addEventListener('keydown', onKeyDown);
+
+  // Initial load
+  if (shared.isReady()) {
+    playBtn.disabled = false;
+    stopBtn.disabled = false;
+    playLabel.textContent = '▶ 播放';
+    timeReadout.textContent = '00:00 / 00:00';
+  }
+  syncPlayerDefaults();
+  loadTex(page.tex);
+
+  return {
+    updateCompleted(nextCompleted: boolean) {
+      completed = nextCompleted;
+      if (todoCheckbox) todoCheckbox.checked = completed;
+      if (singleTodoBar) singleTodoBar.classList.toggle('is-done', completed);
+    },
+    destroy() {
+      destroyed = true;
+      window.removeEventListener('keydown', onKeyDown);
+      for (const unsubscribe of unsubscribers) {
+        try {
+          unsubscribe();
+        } catch {
+          // Ignore unsubscribe errors
+        }
+      }
+      try {
+        api.stop();
+        api.playbackRange = null;
+      } catch {
+        // Ignore cleanup errors
+      }
+      shared.stageEl.remove();
+    },
+  };
+}

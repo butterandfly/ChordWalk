@@ -1,0 +1,29 @@
+\title "When the Saints Go Marching In"
+\subtitle "Fake Book · F Major"
+\tempo 116
+\ts (4 4)
+\ks F
+
+\track ("Melody" "Mel.")
+\instrument acousticgrandpiano
+\staff { score }
+\tuning piano
+\clef G2
+\lyrics "Oh when the saints go march- ing in, oh when the saints go march- ing in, oh, Lord, I want to be in that num- ber, when the saints go march- ing in."
+\ac F4.4 A4 Bb4 |
+C5.1{ch "F"} |
+r.4 F4.4 A4 Bb4 |
+C5.1 |
+r.4 F4.4 A4 Bb4 |
+C5.2 A4.2 |
+F4.2 A4.2 |
+G4.1{ch "C"} |
+r.4 A4.4 A4 G4 |
+F4.2{ch "F"} F4.4 F4 |
+A4.2 C5.2 |
+C5.4{ch "Bb"} Bb4.2{d} |
+r.2 A4.4 Bb4 |
+C5.2{ch "F"} A4.2 |
+F4.2{ch "C"} G4.2 |
+F4.1{ch "F"} |
+F4{t}.4 r.4 r.2 |

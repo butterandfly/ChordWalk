@@ -1,0 +1,111 @@
+\title "Yankee Doodle (Full Band)"
+\subtitle "Piano (Single Bass) · Acoustic Guitar · Electric Bass · Drums"
+\tempo 112
+\ts (4 4)
+
+\track ("Piano" "Pno.") { volume 16 balance 8 }
+\instrument acousticgrandpiano
+\staff { score }
+\tuning piano
+\clef G2
+\lyrics "Yank- kee doo- dle went to town, a- rid- ing on a pon- y, stuck a fea- ther in his hat and called it mac- a- ron- i. Yan- kee doo- dle keep it up, Yan- kee doo- dle dan- dy. Mind the mu- sic and the step and with the girls be hand- y."
+C5.4{ch "C"} C5 D5 E5 |
+C5 E5 D5 G4 |
+C5 C5 D5 E5 |
+C5.2 B4.4{ch "G"} r.4 |
+C5.4{ch "C"} C5 D5 E5 |
+F5.4{ch "F"} E5 D5 C5 |
+B4.4{ch "G"} G4 A4 B4 |
+C5.2{ch "C"} C5.4 r.4 |
+A4.4{d ch "F"} B4.8 A4.4 G4.4 |
+A4.4 B4 C5 r.4 |
+G4.4{d ch "C"} A4.8 G4.4 F4.4 |
+E4.2 G4.4 r.4 |
+A4.4{d ch "F"} B4.8 A4.4 G4.4 |
+A4.4 B4 C5 A4 |
+G4.4{ch "G"} C5 B4 D5 |
+C5.2{ch "C"} C5.4 r.4 |
+
+\staff { score }
+\tuning piano
+\clef F4
+C3.1 |
+C3.1 |
+C3.1 |
+C3.2 G2.4 r.4 |
+C3.1 |
+F2.1 |
+G2.1 |
+C3.2 C3.4 r.4 |
+F2.1 |
+F2.2 F2.4 r.4 |
+C3.1 |
+C3.2 C3.4 r.4 |
+F2.1 |
+F2.1 |
+G2.1 |
+C3.2 C3.4 r.4 |
+
+\track ("Acoustic Guitar" "Gtr.") { volume 12 balance 11 }
+\instrument acousticguitarsteel
+\staff { score tabs }
+\tuning (E4 B3 G3 D3 A2 E2)
+(0.1 1.2 0.3 2.4 3.5).4{ch "C"} (0.1 1.2 0.3 2.4 3.5).8 (0.1 1.2 0.3 2.4 3.5).8 (0.1 1.2 0.3 2.4 3.5).4 (0.1 1.2 0.3 2.4 3.5).8 (0.1 1.2 0.3 2.4 3.5).8 |
+(0.1 1.2 0.3 2.4 3.5).4 (0.1 1.2 0.3 2.4 3.5).4 (3.1 0.2 0.3 0.4 2.5 3.6).4{ch "G"} (3.1 0.2 0.3 0.4 2.5 3.6).4 |
+(0.1 1.2 0.3 2.4 3.5).4{ch "C"} (0.1 1.2 0.3 2.4 3.5).8 (0.1 1.2 0.3 2.4 3.5).8 (0.1 1.2 0.3 2.4 3.5).4 (0.1 1.2 0.3 2.4 3.5).8 (0.1 1.2 0.3 2.4 3.5).8 |
+(0.1 1.2 0.3 2.4 3.5).2 (3.1 0.2 0.3 0.4 2.5 3.6).4{ch "G"} r.4 |
+(0.1 1.2 0.3 2.4 3.5).4{ch "C"} (0.1 1.2 0.3 2.4 3.5).8 (0.1 1.2 0.3 2.4 3.5).8 (0.1 1.2 0.3 2.4 3.5).4 (0.1 1.2 0.3 2.4 3.5).8 (0.1 1.2 0.3 2.4 3.5).8 |
+(1.1 1.2 2.3 3.4 3.5).4{ch "F"} (1.1 1.2 2.3 3.4 3.5).8 (1.1 1.2 2.3 3.4 3.5).8 (1.1 1.2 2.3 3.4 3.5).4 (1.1 1.2 2.3 3.4 3.5).8 (1.1 1.2 2.3 3.4 3.5).8 |
+(3.1 0.2 0.3 0.4 2.5 3.6).4{ch "G"} (3.1 0.2 0.3 0.4 2.5 3.6).8 (3.1 0.2 0.3 0.4 2.5 3.6).8 (3.1 0.2 0.3 0.4 2.5 3.6).4 (3.1 0.2 0.3 0.4 2.5 3.6).8 (3.1 0.2 0.3 0.4 2.5 3.6).8 |
+(0.1 1.2 0.3 2.4 3.5).2{ch "C"} (0.1 1.2 0.3 2.4 3.5).4 r.4 |
+(1.1 1.2 2.3 3.4 3.5).4{ch "F"} (1.1 1.2 2.3 3.4 3.5).8 (1.1 1.2 2.3 3.4 3.5).8 (1.1 1.2 2.3 3.4 3.5).4 (1.1 1.2 2.3 3.4 3.5).8 (1.1 1.2 2.3 3.4 3.5).8 |
+(1.1 1.2 2.3 3.4 3.5).4 (1.1 1.2 2.3 3.4 3.5).4 (1.1 1.2 2.3 3.4 3.5).4 r.4 |
+(0.1 1.2 0.3 2.4 3.5).4{ch "C"} (0.1 1.2 0.3 2.4 3.5).8 (0.1 1.2 0.3 2.4 3.5).8 (0.1 1.2 0.3 2.4 3.5).4 (0.1 1.2 0.3 2.4 3.5).8 (0.1 1.2 0.3 2.4 3.5).8 |
+(0.1 1.2 0.3 2.4 3.5).2 (0.1 1.2 0.3 2.4 3.5).4 r.4 |
+(1.1 1.2 2.3 3.4 3.5).4{ch "F"} (1.1 1.2 2.3 3.4 3.5).8 (1.1 1.2 2.3 3.4 3.5).8 (1.1 1.2 2.3 3.4 3.5).4 (1.1 1.2 2.3 3.4 3.5).8 (1.1 1.2 2.3 3.4 3.5).8 |
+(1.1 1.2 2.3 3.4 3.5).4 (1.1 1.2 2.3 3.4 3.5).8 (1.1 1.2 2.3 3.4 3.5).8 (1.1 1.2 2.3 3.4 3.5).4 (1.1 1.2 2.3 3.4 3.5).4 |
+(3.1 0.2 0.3 0.4 2.5 3.6).4{ch "G"} (3.1 0.2 0.3 0.4 2.5 3.6).8 (3.1 0.2 0.3 0.4 2.5 3.6).8 (3.1 0.2 0.3 0.4 2.5 3.6).4 (3.1 0.2 0.3 0.4 2.5 3.6).4 |
+(0.1 1.2 0.3 2.4 3.5).2{ch "C"} (0.1 1.2 0.3 2.4 3.5).4 r.4 |
+
+\track ("Electric Bass" "Bass") { volume 10 balance 6 }
+\instrument electricbassfinger
+\staff { score tabs }
+\tuning (G2 D2 A1 E1)
+3.3.4 3.3.4 3.4.4 0.3.4 |
+3.3.4 2.2.4 0.2.4 3.4.4 |
+3.3.4 3.3.4 3.4.4 2.3.4 |
+3.3.2 3.4.4 r.4 |
+3.3.4 2.2.4 3.4.4 3.3.4 |
+1.4.4 0.3.4 3.3.4 0.3.4 |
+3.4.4 2.3.4 0.2.4 3.4.4 |
+3.3.2 3.3.4 r.4 |
+1.4.4 1.4.4 3.3.4 0.3.4 |
+1.4.4 3.3.4 1.4.4 r.4 |
+3.3.4 3.3.4 3.4.4 2.3.4 |
+3.3.2 3.4.4 r.4 |
+1.4.4 0.3.4 3.3.4 0.3.4 |
+1.4.4 0.3.4 3.3.4 1.4.4 |
+3.4.4 2.3.4 0.2.4 3.4.4 |
+3.3.2 3.3.4 r.4 |
+
+\track ("Drums" "Dr.") { volume 11 balance 8 }
+\instrument percussion
+\staff { score }
+\clef neutral
+\articulation defaults
+(KickHit CrashHighHit).8 HiHatClosed.8 (SnareHit HiHatClosed).8 HiHatClosed.8 (KickHit HiHatClosed).8 HiHatClosed.8 (SnareHit HiHatClosed).8 HiHatClosed.8 |
+(KickHit HiHatClosed).8 HiHatClosed.8 (SnareHit HiHatClosed).8 HiHatClosed.8 (KickHit HiHatClosed).8 HiHatClosed.8 (SnareHit HiHatClosed).8 HiHatClosed.8 |
+(KickHit HiHatClosed).8 HiHatClosed.8 (SnareHit HiHatClosed).8 HiHatClosed.8 (KickHit HiHatClosed).8 HiHatClosed.8 (SnareHit HiHatClosed).8 HiHatClosed.8 |
+(KickHit HiHatClosed).4 (SnareHit HiHatClosed).4 (KickHit CrashHighHit).4 r.4 |
+(KickHit HiHatClosed).8 HiHatClosed.8 (SnareHit HiHatClosed).8 HiHatClosed.8 (KickHit HiHatClosed).8 HiHatClosed.8 (SnareHit HiHatClosed).8 HiHatClosed.8 |
+(KickHit HiHatClosed).8 HiHatClosed.8 (SnareHit HiHatClosed).8 HiHatClosed.8 (KickHit HiHatClosed).8 HiHatClosed.8 (SnareHit HiHatClosed).8 HiHatClosed.8 |
+(KickHit HiHatClosed).8 HiHatClosed.8 (SnareHit HiHatClosed).8 HiHatClosed.8 (KickHit HiHatClosed).8 HiHatClosed.8 (SnareHit HiHatClosed).8 HiHatClosed.8 |
+(KickHit HiHatClosed).4 (SnareHit HiHatClosed).4 (KickHit CrashHighHit).4 r.4 |
+(KickHit CrashHighHit).8 HiHatClosed.8 (SnareHit HiHatClosed).8 HiHatClosed.8 (KickHit HiHatClosed).8 HiHatClosed.8 (SnareHit HiHatClosed).8 HiHatClosed.8 |
+(KickHit HiHatClosed).8 HiHatClosed.8 (SnareHit HiHatClosed).8 HiHatClosed.8 (KickHit SnareHit).4 r.4 |
+(KickHit HiHatClosed).8 HiHatClosed.8 (SnareHit HiHatClosed).8 HiHatClosed.8 (KickHit HiHatClosed).8 HiHatClosed.8 (SnareHit HiHatClosed).8 HiHatClosed.8 |
+(KickHit HiHatClosed).4 (SnareHit HiHatClosed).4 (KickHit CrashHighHit).4 r.4 |
+(KickHit CrashHighHit).8 HiHatClosed.8 (SnareHit HiHatClosed).8 HiHatClosed.8 (KickHit HiHatClosed).8 HiHatClosed.8 (SnareHit HiHatClosed).8 HiHatClosed.8 |
+(KickHit HiHatClosed).8 HiHatClosed.8 (SnareHit HiHatClosed).8 HiHatClosed.8 (KickHit HiHatClosed).8 HiHatClosed.8 (SnareHit HiHatClosed).8 HiHatClosed.8 |
+(KickHit HiHatClosed).8 HiHatClosed.8 (SnareHit HiHatClosed).8 HiHatClosed.8 (KickHit SnareHit).8 SnareHit.8 SnareHit.8 SnareHit.8 |
+(KickHit CrashHighHit).2 (KickHit SnareHit CrashHighHit).4 r.4 |

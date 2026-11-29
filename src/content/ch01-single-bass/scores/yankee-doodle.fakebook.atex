@@ -1,0 +1,27 @@
+\title "Yankee Doodle"
+\subtitle "Fake Book Lead Sheet · American Folksong"
+\tempo 112
+\ts (4 4)
+
+\track ("Melody" "Mel.")
+\instrument acousticgrandpiano
+\staff { score }
+\tuning piano
+\clef G2
+\lyrics "Yank- kee doo- dle went to town, a- rid- ing on a pon- y, stuck a fea- ther in his hat and called it mac- a- ron- i. Yan- kee doo- dle keep it up, Yan- kee doo- dle dan- dy. Mind the mu- sic and the step and with the girls be hand- y."
+C5.4{ch "C"} C5 D5 E5 |
+C5 E5 D5 G4 |
+C5 C5 D5 E5 |
+C5.2 B4.4{ch "G"} r.4 |
+C5.4{ch "C"} C5 D5 E5 |
+F5.4{ch "F"} E5 D5 C5 |
+B4.4{ch "G"} G4 A4 B4 |
+C5.2{ch "C"} C5.4 r.4 |
+A4.4{d ch "F"} B4.8 A4.4 G4.4 |
+A4.4 B4 C5 r.4 |
+G4.4{d ch "C"} A4.8 G4.4 F4.4 |
+E4.2 G4.4 r.4 |
+A4.4{d ch "F"} B4.8 A4.4 G4.4 |
+A4.4 B4 C5 A4 |
+G4.4{ch "G"} C5 B4 D5 |
+C5.2{ch "C"} C5.4 r.4 |

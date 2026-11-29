@@ -1,0 +1,11 @@
+\ts (3 4)
+\ks Bb
+\track ("LH" "LH")
+\instrument acousticgrandpiano
+\staff { score }
+\tuning piano
+\clef F4
+\section ("m.1") (Bb2 F3).2{d ch "Bb" txt "5-1"} |
+\section ("m.3") (F2 C3).2{d ch "F" txt "5-1"} |
+\section ("m.23") (Eb2 Bb2).2{d ch "Eb" txt "5-1"} |
+\section ("m.9 / m.11") (G2 D3).2{ch "G" txt "5-1"} (C3 G3).4{ch "C" txt "5-1"} |

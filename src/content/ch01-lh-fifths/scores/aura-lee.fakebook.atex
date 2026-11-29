@@ -1,0 +1,28 @@
+\title "Aura Lee"
+\subtitle "Fake Book · C Major"
+\tempo 92
+\ts (4 4)
+\ks C
+
+\track ("Melody" "Mel.")
+\instrument acousticgrandpiano
+\staff { score }
+\tuning piano
+\clef G2
+\lyrics "As the black- bird in the spring, 'neath the wil- low tree, sat and piped I heard him sing, sing of Au- ra Lee. Au- ra Lee, Au- ra Lee, maid of gold- en hair, sun- shine came a- long with thee, swal- lows in the air."
+G4.4{ch "C"} C5 B4 C5 |
+D5.4{ch "D"} A4 D5.2 |
+C5.4{ch "G"} B4 A4 B4 |
+C5.1{ch "C"} |
+G4.4 C5 B4 C5 |
+D5.4{ch "D"} A4 D5.2 |
+C5.4{ch "G"} B4 A4 B4 |
+C5.1{ch "C"} |
+E5.4 E5 E5.2 |
+E5.4{ch "A"} E5 E5.2 |
+E5.4{ch "F"} D5 C5{ch "G"} D5 |
+E5.1{ch "C"} |
+E5.4 E5 F5 E5 |
+D5.4{ch "D"} A4 D5.2 |
+C5.4{ch "F"} B4 E5{ch "G"} D5 |
+C5.1{ch "C"} |

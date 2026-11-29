@@ -1,0 +1,11 @@
+node_modules
+dist
+.vercel
+public/font
+public/soundfont/*
+!public/soundfont/chordwalk-band.sf2
+!public/soundfont/chordwalk-band.LICENSE.txt
+!public/soundfont/chordwalk-band.README.md
+local_assets
+.DS_Store
+*.local
