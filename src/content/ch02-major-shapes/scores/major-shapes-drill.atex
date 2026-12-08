@@ -1,0 +1,39 @@
+\title "12 Major Chords · Geometric Shapes"
+\subtitle "Flat · Triangle · V-Shape · Special"
+\tempo 72
+\ts (4 4)
+\ks C
+
+\track ("Piano" "Pno.")
+\instrument acousticgrandpiano
+\staff { score }
+\tuning piano
+\clef G2
+\section ("平直型 · 全白") (C4 E4 G4).1{ch "C"} |
+(F4 A4 C5).1{ch "F"} |
+(G4 B4 D5).1{ch "G"} |
+\section ("三角形 · 白黑白") (D4 F#4 A4).1{ch "D"} |
+(A4 C#5 E5).1{ch "A"} |
+(E4 G#4 B4).1{ch "E"} |
+\section ("V 字型 · 黑白黑") (Db4 F4 Ab4).1{ch "Db"} |
+(Eb4 G4 Bb4).1{ch "Eb"} |
+(Ab4 C5 Eb5).1{ch "Ab"} |
+\section ("特殊型") (B4 D#5 F#5).1{ch "B"} |
+(F#4 A#4 C#5).1{ch "F#"} |
+(Bb4 D5 F5).1{ch "Bb"} |
+
+\staff { score }
+\tuning piano
+\clef F4
+(C3 E3 G3).1 |
+(F3 A3 C4).1 |
+(G3 B3 D4).1 |
+(D3 F#3 A3).1 |
+(A2 C#3 E3).1 |
+(E3 G#3 B3).1 |
+(Db3 F3 Ab3).1 |
+(Eb3 G3 Bb3).1 |
+(Ab2 C3 Eb3).1 |
+(B2 D#3 F#3).1 |
+(F#3 A#3 C#4).1 |
+(Bb2 D3 F3).1 |

@@ -1,0 +1,33 @@
+\title "选修套路：三全音替代 bII7 → I"
+\subtitle "常规属七 Am7→D7→G 对比浪漫替代 Am7/G→Ab7→G"
+\tempo 70
+\ts (3 4)
+\ks G
+
+\track ("Piano RH" "RH") { volume 16 balance 8 }
+\instrument acousticgrandpiano
+\staff { score }
+\tuning piano
+\clef G2
+\section ("原味 D7") (C4 A4).4{ch "Am7"} E4.4 F#4.4{ch "D7"} |
+(B3 G4).2{d ch "G"} |
+\section ("替代 Ab7") (C4 A4).4{ch "Am7/G"} E4.4 F#4.4{ch "Ab7"} |
+(B3 G4).2{d ch "G"} |
+\ks C \section ("C 调 Dm7-G7") (F4 D5).4{ch "Dm7"} A4.4 B4.4{ch "G7"} |
+(E4 C5).2{d ch "C"} |
+\section ("C 调 Db7 替代") (F4 D5).4{ch "Dm7/C"} A4.4 B4.4{ch "Db7"} |
+(E4 C5).2{d ch "C"} |
+
+\track ("Piano LH" "LH") { volume 14 balance 8 }
+\instrument acousticgrandpiano
+\staff { score }
+\tuning piano
+\clef F4
+A2.2{spd} D3.4{spu spd} |
+(G2 D3).2{d spu spd} |
+G3.2{spu spd} (Ab2 Eb3).4{spu spd} |
+(G2 D3).2{d spu spd} |
+D3.2{spu spd} G2.4{spu spd} |
+(C3 G3).2{d spu spd} |
+C3.2{spu spd} (Db2 Ab2).4{spu spd} |
+(C2 G2).2{d spu} |

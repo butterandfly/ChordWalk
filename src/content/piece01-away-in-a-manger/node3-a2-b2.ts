@@ -1,0 +1,161 @@
+import type { LearningNode } from '../../types/curriculum';
+import sec3Tex from './scores/sec3-a2-b2.atex?raw';
+import drillTritoneTex from './scores/drill-harmony-tritone-sub.atex?raw';
+import drillRhTex from './scores/drill-rh-thirds-voicing.atex?raw';
+import snipM15Tex from './scores/snippet-m15-17.atex?raw';
+import snipM17Tex from './scores/snippet-m17-20.atex?raw';
+
+export const PIECE01_SEC3_NODE: LearningNode = {
+  id: 'piece01-sec3',
+  kind: 'section',
+  chapterLabel: 'Piece 01 · Node 3',
+  title: 'A2 + B2 高潮段（m.13–20）',
+  subtitle: '半音经过低音 D#、平行三度声部与 Ab7 三全音替代',
+  pages: [
+    {
+      id: 'concept',
+      kind: 'concept',
+      tabLabel: '乐段要点',
+      title: 'A2 对比与 B2 高潮拆解',
+      subtitle: '用最少的改变推起全曲情绪顶点，再用三全音替代温柔落地',
+      blocks: [
+        {
+          heading: 'A2（m.13–16）唯一变化',
+          body: 'm.13–14 与 m.16 完全复用 A1；仅 m.15 旋律改为流动的六连八分音符，以及 m.16 末拍提前换 1 指按 D4，为 m.17 跳上 C5（5 指）预留空间。',
+        },
+        {
+          heading: 'B2 高潮三板斧（m.17–20）',
+          body: '全曲最浓郁的和声色彩集中在最后四小节：',
+          bullets: [
+            'm.17 第 3 拍左手加入半音经过低音 D#3（D#dim7），构成 D → D# → E 的半音推升',
+            'm.18 右手下行平行三度（B/G → A/F# → G/E），手腕放松保持上方高音清晰',
+            'm.19 第 3 拍用 Ab7（bII7）三全音替代 D7：右手 F#4（=Gb4）不动，左手 Ab2+Eb3 夹击半音解决到 m.20 的 G',
+          ],
+          keyboards: [
+            { label: 'D#dim7 (经过)', notes: ['D#', 'F#', 'A', 'C'], root: 'D#', badge: 'D→D#→E' },
+            { label: 'Ab7 (bII7 替代)', notes: ['Ab', 'C', 'Eb', 'F#'], root: 'Ab', badge: 'Ab→G' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'fingering',
+      kind: 'fingering',
+      tabLabel: '指法建议',
+      title: 'm.15–20 换指与双音控制',
+      subtitle: '1 指预备换指与右手三度下行',
+      intro: '',
+      cards: [
+        {
+          id: 'p01-m15-17',
+          hand: 'BOTH',
+          title: 'm.16 末拍换 1 指 → m.17 高点 C5',
+          measures: '第 15–17 小节',
+          summary: 'm.16 最后一拍主动改用右手 1 指弹 D4，手掌即可原地打开够到 m.17 的 C5（5 指）。',
+          tips: ['m.16 末拍：D4 必须换 1 指', 'm.17 左手：D3(5) → F#3/C4 → D#3(5)'],
+          snippetTex: snipM15Tex,
+        },
+        {
+          id: 'p01-m17-20',
+          hand: 'BOTH',
+          title: 'm.18 平行三度与 m.19–20 Ab7 半音解决',
+          measures: '第 17–20 小节',
+          summary: 'm.18 右手 3/5 → 2/4 → 1/3 逐级贴键滑落；m.19 用 1/5 按 C4–A4 六度后，2 指顺接 E4。',
+          tips: ['m.18：5-4-3 旋律指重心略深于 3-2-1', 'm.19 末拍：左手 1/5 稳住 Ab2–Eb3'],
+          snippetTex: snipM17Tex,
+        },
+      ],
+    },
+    {
+      id: 'practice-sec3',
+      kind: 'practice',
+      tabLabel: '分段练习',
+      songTitle: 'Away in a Manger (Sec 3)',
+      versionLabel: 'A2 + B2 高潮段（m.12 弱起–m.20）',
+      excludeFromLibrary: true,
+      tex: sec3Tex,
+      baseBpm: 72,
+      defaultSpeed: 0.65,
+      defaultMetronome: true,
+      defaultCountIn: true,
+      defaultLoop: true,
+      tempoLadder: [
+        { id: 'piece01-sec3-65', speed: 0.65, label: '65% 慢速' },
+        { id: 'piece01-sec3-80', speed: 0.8, label: '80% 稳拍' },
+        { id: 'piece01-sec3-100', speed: 1.0, label: '100% 原速' },
+      ],
+      defaultVisibleTracks: [0, 1],
+      trackToggles: [
+        { trackIndex: 0, onLabel: '右手：开', offLabel: '右手：关' },
+        { trackIndex: 1, onLabel: '左手：开', offLabel: '左手：关' },
+      ],
+      todo: {
+        id: 'piece01-sec3-100',
+        pageId: 'practice-sec3',
+        title: '以原速流畅弹出 A2 + B2 高潮段（m.13–20）',
+      },
+    },
+    {
+      id: 'opt-harmony-3',
+      kind: 'practice',
+      tabLabel: '三全音替代',
+      optional: true,
+      songTitle: 'Tritone Sub bII7 Drill',
+      versionLabel: '和声套路：D7 vs Ab7 三全音替代',
+      description: '对比常规 V7 与降二代属 bII7 的声响差异，并移调至 C 大调（Db7 → C）',
+      excludeFromLibrary: true,
+      tex: drillTritoneTex,
+      baseBpm: 70,
+      defaultSpeed: 0.8,
+      defaultMetronome: true,
+      defaultCountIn: true,
+      defaultVisibleTracks: [0, 1],
+      trackToggles: [
+        { trackIndex: 0, onLabel: '右手：开', offLabel: '右手：关' },
+        { trackIndex: 1, onLabel: '左手：开', offLabel: '左手：关' },
+      ],
+      todo: {
+        id: 'piece01-opt-harmony-3',
+        pageId: 'opt-harmony-3',
+        optional: true,
+        title: '掌握 bII7 三全音替代终止并在 G/C 调弹出',
+      },
+    },
+    {
+      id: 'opt-rh-3',
+      kind: 'practice',
+      tabLabel: '右手双音',
+      optional: true,
+      songTitle: 'RH Voicing & Thirds Drill',
+      versionLabel: '右手专项：双音高音突出与平行三度',
+      description: '先单音唱出高声部线条，再加入下声部三/六度和声保持同一线条感',
+      excludeFromLibrary: true,
+      tex: drillRhTex,
+      baseBpm: 68,
+      defaultSpeed: 0.8,
+      defaultMetronome: true,
+      defaultCountIn: true,
+      defaultVisibleTracks: [0, 1],
+      trackToggles: [
+        { trackIndex: 0, onLabel: '右手：开', offLabel: '右手：关' },
+        { trackIndex: 1, onLabel: '左手：开', offLabel: '左手：关' },
+      ],
+      todo: {
+        id: 'piece01-opt-rh-3',
+        pageId: 'opt-rh-3',
+        optional: true,
+        title: '完成右手平行三度与声部突出专项',
+      },
+    },
+    {
+      id: 'summary',
+      kind: 'summary',
+      tabLabel: '总结',
+      title: 'Node 3 总结',
+      subtitle: '',
+      congratsTitle: 'A2 + B2 高潮段过关！',
+      congratsBody: '已吃透全曲最核心的 D#dim7 半音推动、右手双音声部与 Ab7 三全音解决。',
+      nextHint: '下一节点：尾声（m.21–24）',
+    },
+  ],
+};

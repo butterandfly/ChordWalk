@@ -6,8 +6,9 @@ import {
   getUnitById,
   getUnitProgress,
   getUnitSongCount,
+  isPageOptional,
 } from '../content/curriculum';
-import type { LearningUnit, UserProgress } from '../types/curriculum';
+import type { LearningNode, LearningUnit, PieceMeta, UserProgress } from '../types/curriculum';
 
 export interface DashboardViewOptions {
   progress: UserProgress;
@@ -31,6 +32,51 @@ export interface UnitDetailViewOptions {
   onBack: () => void;
   onToggleEnroll: (unitId: string) => void;
   onOpenNode: (unitId: string, nodeId: string, pageId?: string) => void;
+}
+
+function formatPieceMeta(meta: PieceMeta): string {
+  const parts = [meta.keySignature, meta.timeSignature, `${meta.measures} 小节`];
+  if (meta.arranger) parts.push(meta.arranger);
+  return parts.join(' · ');
+}
+
+function getNodeMarkerText(kind: LearningNode['kind'], index: number, isComplete: boolean): string {
+  if (isComplete) return '✓';
+  switch (kind) {
+    case 'warmup':
+      return '热';
+    case 'exercise':
+      return '练';
+    case 'overview':
+      return '览';
+    case 'section':
+      return '段';
+    case 'transition':
+      return '衔';
+    case 'performance':
+      return '演';
+    default:
+      return String(index + 1);
+  }
+}
+
+function getNodeKindLabel(kind: LearningNode['kind']): string {
+  switch (kind) {
+    case 'warmup':
+      return 'Warmup';
+    case 'exercise':
+      return 'Exercise';
+    case 'overview':
+      return '导览';
+    case 'section':
+      return '乐段';
+    case 'transition':
+      return '衔接';
+    case 'performance':
+      return '收官';
+    default:
+      return 'Lesson Node';
+  }
 }
 
 function createEl<K extends keyof HTMLElementTagNameMap>(
@@ -121,6 +167,9 @@ export function renderDashboardView(stage: HTMLElement, opts: DashboardViewOptio
       const badges = createEl('div', 'unit-badges');
       badges.append(
         createEl('span', 'node-chapter-tag', unit.code),
+        ...(unit.unitType === 'piece'
+          ? [createEl('span', 'unit-type-badge is-piece', '单曲精学')]
+          : []),
         createEl('span', 'unit-level-badge', unit.level)
       );
 
@@ -137,10 +186,14 @@ export function renderDashboardView(stage: HTMLElement, opts: DashboardViewOptio
       const fill = createEl('div', 'progress-fill');
       fill.style.width = `${unitProg.pct}%`;
       track.appendChild(fill);
+      const optSuffix =
+        unitProg.optionalTotal > 0
+          ? ` · 拓展 ${unitProg.optionalDone}/${unitProg.optionalTotal}`
+          : '';
       const progressText = createEl(
         'span',
         'progress-text',
-        `${unitProg.pct}% · ${unitProg.completedNodes}/${unitProg.totalNodes} 节点`
+        `${unitProg.pct}% · ${unitProg.completedNodes}/${unitProg.totalNodes} 节点${optSuffix}`
       );
       progressRow.append(track, progressText);
 
@@ -252,6 +305,9 @@ export function renderCatalogView(stage: HTMLElement, opts: CatalogViewOptions):
     const badges = createEl('div', 'unit-badges');
     badges.append(
       createEl('span', 'node-chapter-tag', unit.code),
+      ...(unit.unitType === 'piece'
+        ? [createEl('span', 'unit-type-badge is-piece', '单曲精学')]
+        : []),
       createEl('span', 'unit-level-badge', unit.level)
     );
     head.appendChild(badges);
@@ -276,18 +332,26 @@ export function renderCatalogView(stage: HTMLElement, opts: CatalogViewOptions):
       tagsRow.appendChild(createEl('span', 'unit-tag-pill', tag));
     }
 
-    card.append(head, title, subtitle, tagsRow);
+    card.append(head, title, subtitle);
+    if (unit.pieceMeta) {
+      card.appendChild(createEl('div', 'piece-meta-line', formatPieceMeta(unit.pieceMeta)));
+    }
+    card.appendChild(tagsRow);
 
-    if (unitProg.done > 0) {
+    if (unitProg.done > 0 || unitProg.optionalDone > 0) {
       const progressRow = createEl('div', 'node-progress-row');
       const track = createEl('div', 'progress-track');
       const fill = createEl('div', 'progress-fill');
       fill.style.width = `${unitProg.pct}%`;
       track.appendChild(fill);
+      const optSuffix =
+        unitProg.optionalTotal > 0
+          ? ` · 拓展 ${unitProg.optionalDone}/${unitProg.optionalTotal}`
+          : '';
       const progressText = createEl(
         'span',
         'progress-text',
-        `${unitProg.pct}% (${unitProg.done}/${unitProg.total})`
+        `${unitProg.pct}% (${unitProg.done}/${unitProg.total})${optSuffix}`
       );
       progressRow.append(track, progressText);
       card.appendChild(progressRow);
@@ -354,6 +418,9 @@ export function renderUnitDetailView(stage: HTMLElement, opts: UnitDetailViewOpt
   const badges = createEl('div', 'unit-badges');
   badges.append(
     createEl('span', 'node-chapter-tag', unit.code),
+    ...(unit.unitType === 'piece'
+      ? [createEl('span', 'unit-type-badge is-piece', '单曲精学')]
+      : []),
     createEl('span', 'unit-level-badge', unit.level)
   );
 
@@ -365,21 +432,32 @@ export function renderUnitDetailView(stage: HTMLElement, opts: UnitDetailViewOpt
   const fill = createEl('div', 'progress-fill');
   fill.style.width = `${unitProg.pct}%`;
   track.appendChild(fill);
+  const optSuffix =
+    unitProg.optionalTotal > 0
+      ? ` · 拓展 ${unitProg.optionalDone}/${unitProg.optionalTotal}`
+      : '';
   const progressText = createEl(
     'span',
     'progress-text',
-    `${unitProg.pct}% (${unitProg.done}/${unitProg.total})`
+    `${unitProg.pct}% (${unitProg.done}/${unitProg.total})${optSuffix}`
   );
   progressRow.append(track, progressText);
 
-  headerCard.append(topbar, badges, title, subtitle, progressRow);
+  headerCard.append(topbar, badges, title, subtitle);
+  if (unit.pieceMeta) {
+    headerCard.appendChild(createEl('div', 'piece-meta-line', formatPieceMeta(unit.pieceMeta)));
+  }
+  headerCard.appendChild(progressRow);
   main.appendChild(headerCard);
 
   // Node Timeline
   const timelineEl = createEl('ol', 'node-timeline');
 
   unit.nodes.forEach((node, index) => {
-    const { done, total, pct, isComplete } = getNodeProgress(node, progress.completedTodos);
+    const { done, total, pct, isComplete, optionalDone, optionalTotal } = getNodeProgress(
+      node,
+      progress.completedTodos
+    );
 
     const li = createEl(
       'li',
@@ -389,7 +467,7 @@ export function renderUnitDetailView(stage: HTMLElement, opts: UnitDetailViewOpt
     const marker = createEl(
       'div',
       `timeline-marker kind-${node.kind}`,
-      isComplete ? '✓' : node.kind === 'exercise' ? '练' : String(index + 1)
+      getNodeMarkerText(node.kind, index, isComplete)
     );
 
     const card = createEl('article', 'node-card');
@@ -397,7 +475,7 @@ export function renderUnitDetailView(stage: HTMLElement, opts: UnitDetailViewOpt
     const metaRow = createEl('div', 'node-card-meta');
     metaRow.append(
       createEl('span', 'node-chapter-tag', node.chapterLabel),
-      createEl('span', 'node-kind-badge', node.kind === 'exercise' ? 'Exercise' : 'Lesson Node')
+      createEl('span', 'node-kind-badge', getNodeKindLabel(node.kind))
     );
 
     const titleEl = createEl('h3', 'node-card-title', node.title);
@@ -405,22 +483,33 @@ export function renderUnitDetailView(stage: HTMLElement, opts: UnitDetailViewOpt
     card.append(metaRow, titleEl, subEl);
 
     if (!node.comingSoon) {
-      const nodeProgRow = createEl('div', 'node-progress-row');
-      const nodeTrack = createEl('div', 'progress-track');
-      const nodeFill = createEl('div', 'progress-fill');
-      nodeFill.style.width = `${pct}%`;
-      nodeTrack.appendChild(nodeFill);
-      const nodeProgText = createEl('span', 'progress-text', `${pct}% (${done}/${total})`);
-      nodeProgRow.append(nodeTrack, nodeProgText);
-      card.appendChild(nodeProgRow);
+      if (total > 0 || optionalTotal > 0) {
+        const nodeProgRow = createEl('div', 'node-progress-row');
+        const nodeTrack = createEl('div', 'progress-track');
+        const nodeFill = createEl('div', 'progress-fill');
+        nodeFill.style.width = `${pct}%`;
+        nodeTrack.appendChild(nodeFill);
+        const nodeOptSuffix =
+          optionalTotal > 0 ? ` · 选修 ${optionalDone}/${optionalTotal}` : '';
+        const nodeProgText = createEl(
+          'span',
+          'progress-text',
+          total > 0
+            ? `${pct}% (${done}/${total})${nodeOptSuffix}`
+            : `选修 ${optionalDone}/${optionalTotal}`
+        );
+        nodeProgRow.append(nodeTrack, nodeProgText);
+        card.appendChild(nodeProgRow);
+      }
 
       const quickRow = createEl('div', 'node-quick-pages');
       node.pages.forEach((p, pageIdx) => {
         const isDoneChip = p.kind === 'practice' && Boolean(progress.completedTodos[p.todo.id]);
+        const isOpt = isPageOptional(p);
         const chip = createEl(
           'button',
-          `page-chip${isDoneChip ? ' is-done' : ''}`,
-          `${pageIdx + 1}. ${p.tabLabel}${isDoneChip ? ' ✓' : ''}`
+          `page-chip${isDoneChip ? ' is-done' : ''}${isOpt ? ' is-optional' : ''}`,
+          `${pageIdx + 1}. ${p.tabLabel}${isOpt ? ' · 选' : ''}${isDoneChip ? ' ✓' : ''}`
         );
         chip.type = 'button';
         chip.addEventListener('click', () => onOpenNode(unit.id, node.id, p.id));

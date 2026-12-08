@@ -1,0 +1,24 @@
+\title "接缝 4：m.19–22（Ab7 解决 → 尾声双手角色互换）"
+\tempo 72
+\ts (3 4)
+\ks G
+
+\track ("Piano RH" "RH") { volume 16 balance 8 }
+\instrument acousticgrandpiano
+\staff { score }
+\tuning piano
+\clef G2
+\section ("m.19") (C4 A4).4{ch "Am7/G"} E4.4 F#4.4{ch "Ab7"} |
+(B3 G4).2{d ch "G" dy mp} |
+(G5 B5).4{ch "G" dy pp txt "跳高八度"} (G5 B5).4 (F#5 G5 B5).4{ch "Gmaj7/F#"} |
+(E5 G5 B5).4{ch "Em7"} (E5 G5 B5).4 (D5 G5 B5).4{ch "G/D"} |
+
+\track ("Piano LH" "LH") { volume 14 balance 8 }
+\instrument acousticgrandpiano
+\staff { score }
+\tuning piano
+\clef F4
+G3.2{spd} (Ab2 Eb3).4{spu spd} |
+(G2 D3).4{spu spd} (G2 D3).4 (G2 D3).4{spu spd} |
+G2.8{spu spd} D3.8 G3.2 |
+E3.8{spu spd} B3.8 E4.2{spu} |

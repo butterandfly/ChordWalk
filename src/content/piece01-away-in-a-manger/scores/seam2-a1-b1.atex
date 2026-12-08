@@ -1,0 +1,24 @@
+\title "接缝 2：m.7–10（A1 琶音 → B1 华尔兹低音）"
+\tempo 72
+\ts (3 4)
+\ks G
+
+\track ("Piano RH" "RH") { volume 16 balance 8 }
+\instrument acousticgrandpiano
+\staff { score }
+\tuning piano
+\clef G2
+\section ("m.7") G4.8{ch "C9#11"} C4.8 (D4 F#4).4 E4.4 |
+(B3 D4).2{ch "Bm7"} D4.4{ch "G"} |
+D4.4{d ch "D7"} E4.8 D4.4 |
+D4.4{ch "D7"} A4.4 F#4.4 |
+
+\track ("Piano LH" "LH") { volume 14 balance 8 }
+\instrument acousticgrandpiano
+\staff { score }
+\tuning piano
+\clef F4
+(C3 Bb3).2{d spd} |
+B2.8{spu spd} F#3.8 A3.4 G3.4{spu spd} |
+D3.4{spu spd} (F#3 C4).2 |
+D3.4{spu spd} (F#3 C4).2{spu} |

@@ -1,0 +1,33 @@
+\title "左手专项：轻柔柱式与跨指琶音"
+\subtitle "脱离右手旋律，专注左手四步指法下行与 5-2-1 跨指"
+\tempo 68
+\ts (3 4)
+\ks G
+
+\track ("Piano RH" "RH") { volume 11 balance 8 }
+\instrument acousticgrandpiano
+\staff { score }
+\tuning piano
+\clef G2
+\section ("1. 下行柱式") D5.2{d dy p} |
+B4.2{d} |
+D5.2{d} |
+B4.2{d} |
+\section ("2. 跨指琶音") Bb4.2{d} |
+D4.2{d} |
+E4.2{d} |
+D4.2{d} |
+
+\track ("Piano LH" "LH") { volume 16 balance 8 }
+\instrument acousticgrandpiano
+\staff { score }
+\tuning piano
+\clef F4
+(G3 B3).4{spd txt "1/2"} (G3 B3).4 (F#3 G3 B3).4{spu spd txt "1/2/3"} |
+(E3 G3 B3).4{spu spd txt "1/2/4"} (E3 G3 B3).4 (D3 G3 B3).4{spu spd txt "1/2/5"} |
+(G3 B3).4{spu spd txt "1/2"} (G3 B3).4 (F#3 G3 B3).4{spu spd txt "1/2/3"} |
+(E3 G3 B3).2{spu spd txt "1/2/4"} (D3 G3 B3).4{spu spd txt "1/2/5"} |
+C3.8{spu spd txt "5"} G3.8{txt "2"} Bb3.2{txt "1"} |
+D3.8{spu spd txt "5"} F#3.8{txt "3"} A#3.2{txt "1"} |
+(C3 Bb3).2{d spu spd txt "1/5"} |
+B2.8{spu spd txt "5"} F#3.8{txt "2"} A3.4{txt "1"} G3.4{spu} |

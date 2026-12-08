@@ -3,12 +3,43 @@ export interface PracticeTodo {
   title: string;
   detail?: string;
   pageId: string;
+  optional?: boolean;
+}
+
+export interface TempoLadderStep {
+  id: string;
+  speed: number;
+  label: string;
+}
+
+export interface FormMapSegment {
+  label: string;
+  measures: string;
+  harmony: string;
+  tag?: string;
+  tone?: 'primary' | 'reuse' | 'contrast' | 'climax';
+}
+
+export interface ChordKeyboardDiagram {
+  label: string;
+  notes: string[];
+  root?: string;
+  badge?: string;
+}
+
+export interface TrackToggleConfig {
+  trackIndex: number;
+  trackIndices?: number[];
+  onLabel: string;
+  offLabel: string;
 }
 
 export interface ConceptBlock {
   heading: string;
   body: string;
   bullets?: string[];
+  keyboards?: ChordKeyboardDiagram[];
+  formMap?: FormMapSegment[];
   callout?: string;
 }
 
@@ -29,6 +60,7 @@ export type NodePage =
       tabLabel: string;
       title: string;
       subtitle: string;
+      optional?: boolean;
       blocks: ConceptBlock[];
     }
   | {
@@ -38,6 +70,7 @@ export type NodePage =
       title: string;
       subtitle: string;
       intro: string;
+      optional?: boolean;
       cards: FingeringCard[];
     }
   | {
@@ -47,12 +80,19 @@ export type NodePage =
       songTitle: string;
       versionLabel: string;
       description?: string;
+      optional?: boolean;
       tex: string;
       baseBpm: number;
       defaultSpeed: number;
       defaultMetronome?: boolean;
       defaultCountIn?: boolean;
+      defaultLoop?: boolean;
+      tempoLadder?: TempoLadderStep[];
       showPianoToggle?: boolean;
+      defaultVisibleTracks?: number[];
+      defaultMutedTracks?: number[];
+      trackToggles?: TrackToggleConfig[];
+      excludeFromLibrary?: boolean;
       todo: PracticeTodo;
     }
   | {
@@ -68,17 +108,29 @@ export type NodePage =
 
 export interface LearningNode {
   id: string;
-  kind: 'lesson' | 'exercise';
+  kind: 'warmup' | 'lesson' | 'exercise' | 'overview' | 'section' | 'transition' | 'performance';
   chapterLabel: string;
   title: string;
   subtitle: string;
+  optional?: boolean;
   comingSoon?: boolean;
   pages: NodePage[];
+}
+
+export interface PieceMeta {
+  composer?: string;
+  arranger?: string;
+  keySignature: string;
+  timeSignature: string;
+  measures: number;
+  baseBpm: number;
 }
 
 export interface LearningUnit {
   id: string;
   code: string;
+  unitType?: 'skill' | 'piece';
+  pieceMeta?: PieceMeta;
   title: string;
   subtitle: string;
   level: string;

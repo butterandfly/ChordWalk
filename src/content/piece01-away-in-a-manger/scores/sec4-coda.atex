@@ -1,0 +1,24 @@
+\title "尾声 Coda（m.21–24）"
+\tempo 72
+\ts (3 4)
+\ks G
+
+\track ("Piano RH" "RH") { volume 16 balance 8 }
+\instrument acousticgrandpiano
+\staff { score }
+\tuning piano
+\clef G2
+\section ("Coda") (G5 B5).4{ch "G" dy pp} (G5 B5).4 (F#5 G5 B5).4{ch "Gmaj7/F#"} |
+(E5 G5 B5).4{ch "Em7"} (E5 G5 B5).4 (D5 G5 B5).4{ch "G/D"} |
+\tempo 60 (C#5 Bb5).8{ch "A7b9" txt "rit."} A5.8 G5.8 E5.8 D5.8{ch "D7"} A5.8 |
+G5.2{d ch "Gmaj7" fermata (medium 1.5)} |
+
+\track ("Piano LH" "LH") { volume 14 balance 8 }
+\instrument acousticgrandpiano
+\staff { score }
+\tuning piano
+\clef F4
+G2.8{spd} D3.8 G3.2 |
+E3.8{spu spd} B3.8 E4.2 |
+(A2 G3).2{spu spd} (D3 C4).4{spu spd} |
+G2.4{spu spd} D3.4 (F#3 G3 B3).4{spu} |

@@ -1,0 +1,33 @@
+\title "Battle Hymn of the Republic (With Left-Hand Chords)"
+\subtitle "LH Quarter-Note Rhythm · C Major"
+\tempo 104
+\ts (4 4)
+\ks C
+
+\track ("Piano" "Pno.")
+\instrument acousticgrandpiano
+\staff { score }
+\tuning piano
+\clef G2
+r.2{ch "C"} r.4 G4.4 |
+G4.8{d} G4.16 G4.8{d} F4.16 E4.8{d} G4.16 C5.8{d} D5.16 |
+E5.8{d} E5.16 E5.8{d} D5.16 C5.4 C5.8{d} B4.16 |
+A4.8{d ch "F"} A4.16 A4.8{d} B4.16 C5.8{d} B4.16 C5.8{d} A4.16 |
+G4.8{d ch "C"} A4.16 G4.8{d} E4.16 G4.4{ch "G"} G4.8{d} G4.16 |
+G4.8{d ch "C"} G4.16 G4.8{d} F4.16 E4.8{d} G4.16 C5.8{d} D5.16 |
+E5.8{d} E5.16 E5.8{d} D5.16 C5.4 C5.4 |
+D5.4{ch "F"} D5.4 C5.4{ch "G"} B4.4 |
+C5.2{d ch "C"} r.4 |
+
+\staff { score }
+\tuning piano
+\clef F4
+(C3 E3 G3).4 (C3 E3 G3).4 (C3 E3 G3).4 (C3 E3 G3).4 |
+(C3 E3 G3).4 (C3 E3 G3).4 (C3 E3 G3).4 (C3 E3 G3).4 |
+(C3 E3 G3).4 (C3 E3 G3).4 (C3 E3 G3).4 (C3 E3 G3).4 |
+(F3 A3 C4).4 (F3 A3 C4).4 (F3 A3 C4).4 (F3 A3 C4).4 |
+(C3 E3 G3).4 (C3 E3 G3).4 (G2 B2 D3).4 (G2 B2 D3).4 |
+(C3 E3 G3).4 (C3 E3 G3).4 (C3 E3 G3).4 (C3 E3 G3).4 |
+(C3 E3 G3).4 (C3 E3 G3).4 (C3 E3 G3).4 (C3 E3 G3).4 |
+(F3 A3 C4).4 (F3 A3 C4).4 (G3 B3 D4).4 (G3 B3 D4).4 |
+(C3 E3 G3).4 (C3 E3 G3).4 (C3 E3 G3).4 r.4 |

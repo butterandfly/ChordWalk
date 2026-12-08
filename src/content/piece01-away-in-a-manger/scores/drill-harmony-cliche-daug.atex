@@ -1,0 +1,33 @@
+\title "选修套路：下行低音线条 + C7→D+ 牵引"
+\subtitle "G 大调原调与 C 大调移调对比（8 小节）"
+\tempo 72
+\ts (3 4)
+\ks G
+
+\track ("Piano RH" "RH") { volume 15 balance 8 }
+\instrument acousticgrandpiano
+\staff { score }
+\tuning piano
+\clef G2
+\section ("G Major") D5.2{d ch "G" dy mp} |
+B4.2{d ch "Em7"} |
+Bb4.4{d ch "C7"} A4.8 G4.8 E4.8 |
+D4.2{ch "D+"} B4.4{ch "G"} |
+\ks C \section ("C Major") G5.2{d ch "C"} |
+E5.2{d ch "Am7"} |
+Eb5.4{d ch "F7"} D5.8 C5.8 A4.8 |
+G4.2{ch "G+"} E5.4{ch "C"} |
+
+\track ("Piano LH" "LH") { volume 14 balance 8 }
+\instrument acousticgrandpiano
+\staff { score }
+\tuning piano
+\clef F4
+(G3 B3).4{spd} (G3 B3).4 (F#3 G3 B3).4{spu spd} |
+(E3 G3 B3).4{spu spd} (E3 G3 B3).4 (D3 G3 B3).4{spu spd} |
+C3.8{spu spd} G3.8 Bb3.2 |
+D3.8{spu spd} F#3.8 A#3.2{spu} |
+(C3 E3).4{spd} (C3 E3).4 (B2 C3 E3).4{spu spd} |
+(A2 C3 E3).4{spu spd} (A2 C3 E3).4 (G2 C3 E3).4{spu spd} |
+F2.8{spu spd} C3.8 Eb3.2 |
+G2.8{spu spd} B2.8 D#3.2{spu} |

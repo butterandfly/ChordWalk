@@ -1,0 +1,52 @@
+\title "The Bear Went Over the Mountain"
+\subtitle "Accompaniment · C Major"
+\tempo 116
+\ts (3 4)
+\ks C
+
+\track ("Guide Melody" "Lead") { volume 16 balance 8 }
+\instrument 4
+\staff { score }
+\tuning piano
+\clef G2
+\lyrics "The bear went o- ver the moun- tain. The bear went o- ver the moun- tain. The bear went o- ver the moun- — tain to see what he could see."
+\ac G4.4{dy fff} |
+E5.2{ch "C"} E5.4 |
+E5.4 D5.4 E5.4 |
+F5.2{d ch "F"} |
+E5.2{ch "C"} E5.4 |
+D5.2{ch "G"} D5.4 |
+D5.4 C5.4 D5.4 |
+E5.2{d ch "C"} |
+C5.2 D5.4 |
+E5.2 E5.4 |
+E5.4 D5.4 E5.4 |
+F5.2{ch "F"} G5.4 |
+A5.2 A5.4 |
+G5.2{ch "C"} G5.4 |
+F5.2{ch "G"} D5.4 |
+C5.2{d ch "C"} |
+C5{t}.2 r.4 |
+
+\track ("Piano Chords" "Pno.") { volume 12 balance 8 }
+\instrument acousticgrandpiano
+\staff { score }
+\tuning piano
+\clef G2
+\ac r.4 |
+(C4 E4 G4).2{d ch "C" dy mf} |
+(C4 E4 G4).2{d} |
+(F4 A4 C5).2{d ch "F"} |
+(C4 E4 G4).2{d ch "C"} |
+(G4 B4 D5).2{d ch "G"} |
+(G4 B4 D5).2{d} |
+(C4 E4 G4).2{d ch "C"} |
+(C4 E4 G4).2{d} |
+(C4 E4 G4).2{d} |
+(C4 E4 G4).2{d} |
+(F4 A4 C5).2{d ch "F"} |
+(F4 A4 C5).2{d} |
+(C4 E4 G4).2{d ch "C"} |
+(G4 B4 D5).2{d ch "G"} |
+(C4 E4 G4).2{d ch "C"} |
+(C4{t} E4{t} G4{t}).2 r.4 |

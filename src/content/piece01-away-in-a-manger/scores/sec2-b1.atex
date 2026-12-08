@@ -1,0 +1,26 @@
+\title "B1 段（m.8 弱起–m.12）"
+\tempo 72
+\ts (3 4)
+\ks G
+
+\track ("Piano RH" "RH") { volume 16 balance 8 }
+\instrument acousticgrandpiano
+\staff { score }
+\tuning piano
+\clef G2
+\ac D4.4{ch "G"} |
+\section ("B1") D4.4{d ch "D7"} E4.8 D4.4 |
+D4.4{ch "D7"} A4.4 F#4.4 |
+E4.4{ch "G/D"} D4.4 G4.4 |
+(F#4 B4).2{ch "D13"} r.4 |
+
+\track ("Piano LH" "LH") { volume 14 balance 8 }
+\instrument acousticgrandpiano
+\staff { score }
+\tuning piano
+\clef F4
+\ac G3.4{spd} |
+D3.4{spu spd} (F#3 C4).2 |
+D3.4{spu spd} (F#3 C4).2 |
+D3.4{spu spd} (G3 B3).2 |
+D3.4{spu spd} C4.2{spu} |

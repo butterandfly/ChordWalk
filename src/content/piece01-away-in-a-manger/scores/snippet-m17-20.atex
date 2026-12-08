@@ -1,0 +1,19 @@
+\ts (3 4)
+\ks G
+\track ("Piano" "Pno.")
+\instrument acousticgrandpiano
+\staff { score }
+\tuning piano
+\clef G2
+\section ("m.17") C5.4{d ch "D7" txt "5"} B4.8 A4.4{ch "D#dim7"} |
+(G4 B4).4{ch "Em" txt "3/5"} (F#4 A4).4 (E4 G4).4 |
+(C4 A4).4{ch "Am7/G" txt "1/5"} E4.4{txt "2"} F#4.4{ch "Ab7"} |
+(B3 G4).2{d ch "G" txt "1/4"} |
+
+\staff { score }
+\tuning piano
+\clef F4
+D3.4{txt "5"} (F#3 C4).4 D#3.4{txt "5"} |
+(E3 B3).2{d} |
+G3.2{txt "1"} (Ab2 Eb3).4{txt "1/5"} |
+(G2 D3).4 (G2 D3).4 (G2 D3).4 |

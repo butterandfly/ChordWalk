@@ -1,0 +1,119 @@
+\title "The Bear Went Over the Mountain (Full Band)"
+\subtitle "Guide Melody · Piano Chords · Acoustic Guitar · Electric Bass · Drums"
+\tempo 116
+\ts (3 4)
+\ks C
+
+\track ("Guide Melody" "Lead") { volume 16 balance 8 }
+\instrument 4
+\staff { score }
+\tuning piano
+\clef G2
+\lyrics "The bear went o- ver the moun- tain. The bear went o- ver the moun- tain. The bear went o- ver the moun- — tain to see what he could see."
+\ac G4.4{dy fff} |
+E5.2{ch "C"} E5.4 |
+E5.4 D5.4 E5.4 |
+F5.2{d ch "F"} |
+E5.2{ch "C"} E5.4 |
+D5.2{ch "G"} D5.4 |
+D5.4 C5.4 D5.4 |
+E5.2{d ch "C"} |
+C5.2 D5.4 |
+E5.2 E5.4 |
+E5.4 D5.4 E5.4 |
+F5.2{ch "F"} G5.4 |
+A5.2 A5.4 |
+G5.2{ch "C"} G5.4 |
+F5.2{ch "G"} D5.4 |
+C5.2{d ch "C"} |
+C5{t}.2 r.4 |
+
+\track ("Piano" "Pno.") { volume 16 balance 8 }
+\instrument acousticgrandpiano
+\staff { score }
+\tuning piano
+\clef G2
+\ac r.4 |
+(C4 E4 G4).2{d ch "C" dy mf} |
+(C4 E4 G4).2{d} |
+(F4 A4 C5).2{d ch "F"} |
+(C4 E4 G4).2{d ch "C"} |
+(G4 B4 D5).2{d ch "G"} |
+(G4 B4 D5).2{d} |
+(C4 E4 G4).2{d ch "C"} |
+(C4 E4 G4).2{d} |
+(C4 E4 G4).2{d} |
+(C4 E4 G4).2{d} |
+(F4 A4 C5).2{d ch "F"} |
+(F4 A4 C5).2{d} |
+(C4 E4 G4).2{d ch "C"} |
+(G4 B4 D5).2{d ch "G"} |
+(C4 E4 G4).2{d ch "C"} |
+(C4{t} E4{t} G4{t}).2 r.4 |
+
+\track ("Acoustic Guitar" "Gtr.") { volume 11 balance 11 }
+\instrument acousticguitarsteel
+\staff { score tabs }
+\tuning (E4 B3 G3 D3 A2 E2)
+\ac r.4 |
+(0.1 1.2 0.3 2.4 3.5).4{ch "C" dy mp} (0.1 1.2 0.3 2.4 3.5).4 (0.1 1.2 0.3 2.4 3.5).4 |
+(0.1 1.2 0.3 2.4 3.5).4 (0.1 1.2 0.3 2.4 3.5).4 (0.1 1.2 0.3 2.4 3.5).4 |
+(1.1 1.2 2.3 3.4 3.5).4{ch "F"} (1.1 1.2 2.3 3.4 3.5).4 (1.1 1.2 2.3 3.4 3.5).4 |
+(0.1 1.2 0.3 2.4 3.5).4{ch "C"} (0.1 1.2 0.3 2.4 3.5).4 (0.1 1.2 0.3 2.4 3.5).4 |
+(3.1 0.2 0.3 0.4 2.5 3.6).4{ch "G"} (3.1 0.2 0.3 0.4 2.5 3.6).4 (3.1 0.2 0.3 0.4 2.5 3.6).4 |
+(3.1 0.2 0.3 0.4 2.5 3.6).4 (3.1 0.2 0.3 0.4 2.5 3.6).4 (3.1 0.2 0.3 0.4 2.5 3.6).4 |
+(0.1 1.2 0.3 2.4 3.5).4{ch "C"} (0.1 1.2 0.3 2.4 3.5).4 (0.1 1.2 0.3 2.4 3.5).4 |
+(0.1 1.2 0.3 2.4 3.5).4 (0.1 1.2 0.3 2.4 3.5).4 (0.1 1.2 0.3 2.4 3.5).4 |
+(0.1 1.2 0.3 2.4 3.5).4 (0.1 1.2 0.3 2.4 3.5).4 (0.1 1.2 0.3 2.4 3.5).4 |
+(0.1 1.2 0.3 2.4 3.5).4 (0.1 1.2 0.3 2.4 3.5).4 (0.1 1.2 0.3 2.4 3.5).4 |
+(1.1 1.2 2.3 3.4 3.5).4{ch "F"} (1.1 1.2 2.3 3.4 3.5).4 (1.1 1.2 2.3 3.4 3.5).4 |
+(1.1 1.2 2.3 3.4 3.5).4 (1.1 1.2 2.3 3.4 3.5).4 (1.1 1.2 2.3 3.4 3.5).4 |
+(0.1 1.2 0.3 2.4 3.5).4{ch "C"} (0.1 1.2 0.3 2.4 3.5).4 (0.1 1.2 0.3 2.4 3.5).4 |
+(3.1 0.2 0.3 0.4 2.5 3.6).4{ch "G"} (3.1 0.2 0.3 0.4 2.5 3.6).4 (3.1 0.2 0.3 0.4 2.5 3.6).4 |
+(0.1 1.2 0.3 2.4 3.5).2{d ch "C"} |
+(0.1 1.2 0.3 2.4 3.5).2 r.4 |
+
+\track ("Electric Bass" "Bass") { volume 10 balance 6 }
+\instrument electricbassfinger
+\staff { score tabs }
+\tuning (G2 D2 A1 E1)
+\ac r.4 |
+3.3.2{dy mp} 3.4.4 |
+3.3.2 3.4.4 |
+1.4.2 3.3.4 |
+3.3.2 3.4.4 |
+3.4.2 0.2.4 |
+3.4.2 0.2.4 |
+3.3.2 3.4.4 |
+3.3.2 3.4.4 |
+3.3.2 3.4.4 |
+3.3.2 3.4.4 |
+1.4.2 3.3.4 |
+1.4.2 3.3.4 |
+3.3.2 3.4.4 |
+3.4.2 0.2.4 |
+3.3.2{d} |
+3.3.2 r.4 |
+
+\track ("Drums" "Dr.") { volume 10 balance 8 }
+\instrument percussion
+\staff { score }
+\clef neutral
+\articulation defaults
+\ac HiHatClosed.4{dy mp} |
+(KickHit CrashHighHit).4 (SnareHit HiHatClosed).4 HiHatClosed.4 |
+(KickHit HiHatClosed).4 (SnareHit HiHatClosed).4 HiHatClosed.4 |
+(KickHit HiHatClosed).4 (SnareHit HiHatClosed).4 HiHatClosed.4 |
+(KickHit HiHatClosed).4 (SnareHit HiHatClosed).4 HiHatClosed.4 |
+(KickHit HiHatClosed).4 (SnareHit HiHatClosed).4 HiHatClosed.4 |
+(KickHit HiHatClosed).4 (SnareHit HiHatClosed).4 HiHatClosed.4 |
+(KickHit HiHatClosed).4 (SnareHit HiHatClosed).4 HiHatClosed.4 |
+(KickHit HiHatClosed).4 (SnareHit HiHatClosed).4 HiHatClosed.4 |
+(KickHit HiHatClosed).4 (SnareHit HiHatClosed).4 HiHatClosed.4 |
+(KickHit HiHatClosed).4 (SnareHit HiHatClosed).4 HiHatClosed.4 |
+(KickHit HiHatClosed).4 (SnareHit HiHatClosed).4 HiHatClosed.4 |
+(KickHit HiHatClosed).4 (SnareHit HiHatClosed).4 HiHatClosed.4 |
+(KickHit HiHatClosed).4 (SnareHit HiHatClosed).4 HiHatClosed.4 |
+(KickHit HiHatClosed).4 (SnareHit HiHatClosed).4 SnareHit.4 |
+(KickHit CrashHighHit).2{d} |
+(KickHit SnareHit CrashHighHit).2 r.4 |

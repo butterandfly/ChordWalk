@@ -35,7 +35,7 @@
 - `public/soundfont/chordwalk-band.sf2`、`chordwalk-band.LICENSE.txt`、`chordwalk-band.README.md` 必须随仓库提交；`public/font/` 与 `sonivox.*` 由 `@coderline/alphatab-vite` 构建时自动复制并已在 `vite.config.ts` 中排除 PWA 预缓存；`local_assets/` 严禁提交。
 
 ## PDF 转谱与准确率保障流程（导入新曲目必须执行）
-1. **高清放大裁切读图**：禁止只看整页低清缩图转谱。必须先用 `node scripts/render-pdf.mjs <pdf> <page> <outDir> --width=2200 --crop=<top,bottom>` 导出高分辨率乐谱裁剪图，再逐小节核对调号、拍号、弱起小节、延音线、附点、休止符与临时升降号。
+1. **高清放大裁切读图**：禁止只看整页低清缩图转谱。必须先用 `node scripts/render-pdf.mjs <pdf> <page> <outDir> --width=2200 --crop=<top,bottom>` 导出高分辨率乐谱裁剪图（临时 `<outDir>` 优先放在 `local_assets/.crops/` 或会话 `scratch/` 目录，避免使用需要额外权限的外部目录），再逐小节核对调号、拍号、弱起小节、延音线、附点、休止符与临时升降号。
 2. **强制脚本校验**：写完 `.atex` 后必须运行 `npm run verify:atex`，确保：
    - 0 alphaTex 语法/语义诊断；
    - 每小节总时值精确等于拍号（弱起小节用 `\ac` 标记或与尾小节时值互补）；

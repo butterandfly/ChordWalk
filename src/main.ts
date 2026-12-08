@@ -1,9 +1,11 @@
 import './style.css';
 import {
   CURRICULUM_NODES,
+  getNodeCoreTodos,
+  getNodeOptionalTodos,
   getNodeProgress,
-  getNodeTodos,
   getUnitById,
+  isPageOptional,
 } from './content/curriculum';
 import type { LearningNode, LearningUnit, NodePage, UserProgress } from './types/curriculum';
 import {
@@ -17,6 +19,7 @@ import {
   unenrollUnit,
 } from './storage/progressStore';
 import { mountAlphaTabSnippet } from './components/alphaTabSnippet';
+import { renderChordKeyboardGrid } from './components/chordKeyboard';
 import { mountPracticeView } from './components/practiceView';
 import { mountSongLibraryView } from './components/songLibraryView';
 import {
@@ -86,7 +89,7 @@ function getAllTodosCount(): { done: number; total: number } {
   let done = 0;
   let total = 0;
   for (const node of CURRICULUM_NODES) {
-    const todos = getNodeTodos(node);
+    const todos = getNodeCoreTodos(node);
     total += todos.length;
     done += todos.filter((t) => progress.completedTodos[t.id]).length;
   }
@@ -457,7 +460,7 @@ function renderNodeShellView(unit: LearningUnit, node: LearningNode, activePage:
             </div>
           </div>
 
-          <nav class="node-step-strip" aria-label="Node 6 步页面导航" id="nodePageTabs"></nav>
+          <nav class="node-step-strip" aria-label="Node 页面导航" id="nodePageTabs"></nav>
           <div class="topbar-progress-line"><div class="topbar-progress-fill" data-node-progress-bar style="width:${pct}%"></div></div>
         </header>
 
@@ -483,11 +486,12 @@ function renderNodeShellView(unit: LearningUnit, node: LearningNode, activePage:
     const btn = document.createElement('button');
     btn.type = 'button';
     const isActive = p.id === activePage.id;
+    const isOpt = isPageOptional(p);
     const isDoneTab = p.kind === 'practice' && Boolean(progress.completedTodos[p.todo.id]);
-    btn.className = `step-tab-btn${isActive ? ' is-active' : ''}${isDoneTab ? ' is-tab-done' : ''}`;
+    btn.className = `step-tab-btn${isActive ? ' is-active' : ''}${isDoneTab ? ' is-tab-done' : ''}${isOpt ? ' is-optional' : ''}`;
     btn.dataset.tabPage = p.id;
     btn.setAttribute('aria-current', isActive ? 'page' : 'false');
-    btn.innerHTML = `<span class="step-num">${idx + 1}</span><span class="step-label">${p.tabLabel}</span><span class="step-check" aria-hidden="true">✓</span>`;
+    btn.innerHTML = `<span class="step-num">${idx + 1}</span><span class="step-label">${p.tabLabel}</span>${isOpt ? '<span class="step-opt-tag">选</span>' : ''}<span class="step-check" aria-hidden="true">✓</span>`;
     btn.addEventListener('click', () => {
       if (p.id === activePage.id) return;
       openNode(unit.id, node.id, p.id);
@@ -508,13 +512,17 @@ function renderNodeShellView(unit: LearningUnit, node: LearningNode, activePage:
       container: stageEl,
       page: activePage,
       isCompleted: Boolean(progress.completedTodos[activePage.todo.id]),
+      completedTodos: progress.completedTodos,
       onToggleTodo: handleToggleTodo,
       onPrevPage: prevPage ? () => openNode(unit.id, node.id, prevPage.id) : undefined,
       onNextPage: nextPage ? () => openNode(unit.id, node.id, nextPage.id) : undefined,
     });
     cleanupView = practiceHandle.destroy;
     syncActivePageProgress = () => {
-      practiceHandle.updateCompleted(Boolean(progress.completedTodos[activePage.todo.id]));
+      practiceHandle.updateCompleted(
+        Boolean(progress.completedTodos[activePage.todo.id]),
+        progress.completedTodos
+      );
     };
   }
 }
@@ -548,6 +556,27 @@ function renderConceptPage(
                   ? `<ul class="bullet-list">${block.bullets.map((b) => `<li>${b}</li>`).join('')}</ul>`
                   : ''
               }
+              ${
+                block.formMap?.length
+                  ? `<div class="form-map-grid">
+                ${block.formMap
+                  .map(
+                    (seg) => `
+                  <div class="form-map-card tone-${seg.tone ?? 'primary'}">
+                    <div class="form-map-head">
+                      <strong class="form-map-label">${seg.label}</strong>
+                      <span class="form-map-measures">${seg.measures}</span>
+                    </div>
+                    <div class="form-map-harmony">${seg.harmony}</div>
+                    ${seg.tag ? `<span class="form-map-tag">${seg.tag}</span>` : ''}
+                  </div>
+                `
+                  )
+                  .join('')}
+              </div>`
+                  : ''
+              }
+              ${block.keyboards?.length ? renderChordKeyboardGrid(block.keyboards) : ''}
               ${block.callout ? `<div class="callout-box">${block.callout}</div>` : ''}
             </section>
           `
@@ -646,60 +675,11 @@ function renderSummaryPage(
   page: Extract<NodePage, { kind: 'summary' }>,
   prevPage?: NodePage
 ): void {
-  const todos = getNodeTodos(node);
+  const coreTodos = getNodeCoreTodos(node);
+  const optionalTodos = getNodeOptionalTodos(node);
 
-  const renderContent = () => {
-    const { done, total, pct } = getNodeProgress(node, progress.completedTodos);
-    const allDone = total > 0 && done === total;
-
-    stage.innerHTML = `
-      <div class="doc-scroll">
-        <div class="doc-container">
-          <div class="doc-hero">
-            <span class="node-chapter-tag">${node.chapterLabel}</span>
-            <h2>${page.title}</h2>
-          </div>
-
-          <section class="content-card summary-progress-card${allDone ? ' is-complete' : ''}">
-            <div class="summary-progress-head">
-              <span class="summary-progress-label">完成进度（${done}/${total}）</span>
-              <strong class="summary-progress-pct">${pct}%</strong>
-            </div>
-            <div class="progress-track progress-track-lg">
-              <div class="progress-fill" style="width:${pct}%"></div>
-            </div>
-          </section>
-
-          ${
-            allDone
-              ? `
-            <section class="congrats-card" role="status" aria-live="polite">
-              <div class="congrats-icon" aria-hidden="true">🎉</div>
-              <div class="congrats-content">
-                <h3>${page.congratsTitle}</h3>
-                <p>${page.congratsBody}</p>
-                <span class="congrats-next-hint">${page.nextHint}</span>
-              </div>
-            </section>
-          `
-              : ''
-          }
-
-          <section class="content-card">
-            <h3>练习清单</h3>
-            <div class="summary-todo-list" id="summaryTodoList"></div>
-          </section>
-
-          <div class="doc-footer-nav">
-            <button type="button" class="btn" id="summaryPrevBtn"${prevPage ? '' : ' disabled'}>← 上一页</button>
-            <button type="button" class="btn btn-primary" id="summaryBackUnitBtn">返回单元</button>
-          </div>
-        </div>
-      </div>
-    `;
-
-    const listEl = stage.querySelector('#summaryTodoList') as HTMLDivElement;
-    for (const todo of todos) {
+  const renderTodoList = (listEl: HTMLElement, items: typeof coreTodos) => {
+    for (const todo of items) {
       const isDone = Boolean(progress.completedTodos[todo.id]);
       const row = document.createElement('div');
       row.className = `todo-row${isDone ? ' is-done' : ''}`;
@@ -733,6 +713,79 @@ function renderSummaryPage(
       row.append(label, goBtn);
       listEl.appendChild(row);
     }
+  };
+
+  const renderContent = () => {
+    const { done, total, pct, optionalDone, optionalTotal } = getNodeProgress(
+      node,
+      progress.completedTodos
+    );
+    const allDone = total > 0 && done === total;
+
+    stage.innerHTML = `
+      <div class="doc-scroll">
+        <div class="doc-container">
+          <div class="doc-hero">
+            <span class="node-chapter-tag">${node.chapterLabel}</span>
+            <h2>${page.title}</h2>
+          </div>
+
+          <section class="content-card summary-progress-card${allDone ? ' is-complete' : ''}">
+            <div class="summary-progress-head">
+              <span class="summary-progress-label">主线进度（${done}/${total}）</span>
+              <strong class="summary-progress-pct">${pct}%</strong>
+            </div>
+            <div class="progress-track progress-track-lg">
+              <div class="progress-fill" style="width:${pct}%"></div>
+            </div>
+          </section>
+
+          ${
+            allDone
+              ? `
+            <section class="congrats-card" role="status" aria-live="polite">
+              <div class="congrats-icon" aria-hidden="true">🎉</div>
+              <div class="congrats-content">
+                <h3>${page.congratsTitle}</h3>
+                <p>${page.congratsBody}</p>
+                <span class="congrats-next-hint">${page.nextHint}</span>
+              </div>
+            </section>
+          `
+              : ''
+          }
+
+          ${
+            coreTodos.length > 0
+              ? `<section class="content-card">
+            <h3>主线练习清单</h3>
+            <div class="summary-todo-list" id="summaryTodoList"></div>
+          </section>`
+              : ''
+          }
+
+          ${
+            optionalTodos.length > 0
+              ? `<section class="content-card">
+            <h3>选修深度拓展（${optionalDone}/${optionalTotal}）</h3>
+            <div class="summary-todo-list" id="summaryOptionalTodoList"></div>
+          </section>`
+              : ''
+          }
+
+          <div class="doc-footer-nav">
+            <button type="button" class="btn" id="summaryPrevBtn"${prevPage ? '' : ' disabled'}>← 上一页</button>
+            <button type="button" class="btn btn-primary" id="summaryBackUnitBtn">返回单元</button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const listEl = stage.querySelector<HTMLDivElement>('#summaryTodoList');
+    if (listEl) renderTodoList(listEl, coreTodos);
+
+    const optListEl = stage.querySelector<HTMLDivElement>('#summaryOptionalTodoList');
+    if (optListEl) renderTodoList(optListEl, optionalTodos);
 
     stage.querySelector<HTMLButtonElement>('#summaryPrevBtn')?.addEventListener('click', () => {
       if (prevPage) openNode(unit.id, node.id, prevPage.id);

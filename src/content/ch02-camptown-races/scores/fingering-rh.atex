@@ -1,0 +1,10 @@
+\ts (4 4)
+\ks D
+\track ("RH" "RH")
+\instrument acousticgrandpiano
+\staff { score }
+\tuning piano
+\clef G2
+\section ("m.9") D4.4{d txt "1"} D4.8{txt "1"} F#4.4{txt "2"} A4.4{txt "3"} |
+\section ("m.10") D5.2{d txt "5"} r.4 |
+\section ("m.11") B4.4{d txt "4"} B4.8{txt "4"} D5.4{txt "5"} B4.4{txt "4"} |

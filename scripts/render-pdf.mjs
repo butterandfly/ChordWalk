@@ -7,7 +7,7 @@
  *   node scripts/render-pdf.mjs <pdfPath> <pageNumbersCsv> <outDir> [--width=2200] [--crop=y1,y2]
  *
  * Example:
- *   node scripts/render-pdf.mjs local_assets/chapters/01_Chapter_01_Playing_with_the_left_hand.pdf 2 /tmp/out --width=2200 --crop=0.10,0.62
+ *   node scripts/render-pdf.mjs local_assets/chapters/01_Chapter_01_Playing_with_the_left_hand.pdf 2 local_assets/.crops/ch01 --width=2200 --crop=0.10,0.62
  *   (--crop uses top-to-bottom normalized fractions 0..1)
  */
 import { execFileSync } from 'node:child_process';

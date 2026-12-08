@@ -1,0 +1,116 @@
+\title "Simple Gifts (Full Band)"
+\subtitle "Piano (LH Triads) · Acoustic Guitar · Electric Bass · Drums"
+\tempo 108
+\ts (4 4)
+\ks C
+
+\track ("Piano" "Pno.") { volume 16 balance 8 }
+\instrument acousticgrandpiano
+\staff { score }
+\tuning piano
+\clef G2
+\ac G4.8 G4.8 |
+C5.4{ch "C"} C5.8 D5.8 E5.8 C5.8 E5.8 F5.8 |
+G5.4 G5.8 F5.8 E5.4 D5.8 C5.8 |
+D5.4{ch "F"} D5.4 D5.4 C5.4 |
+D5.8{ch "G"} E5.8 D5.8 B4.8 G4.4{d} G4.8 |
+C5.8{ch "C"} A4.8 C5.8 D5.8 E5.4 D5.8 D5.8 |
+E5.4 F5.4 G5.4{d} G5.8 |
+D5.4{ch "F"} D5.8 E5.8 D5.8 D5.8 C5.4 |
+D5.4{ch "G"} C5.8 A4.8 C5.2{ch "C"} |
+G5.2 E5.4{d} D5.8 |
+E5.8 F5.8 E5.8 D5.8 C5.4{d} D5.8 |
+E5.4 E5.8 F5.8 G5.4 E5.8 D5.8 |
+D5.4{ch "F"} D5.8 D5.8 D5.4{d ch "G"} G4.8 |
+C5.2{ch "C"} C5.4{d ch "F"} D5.8 |
+E5.4{ch "C"} E5.8 F5.8 G5.4 F5.8 E5.8 |
+D5.4{ch "F"} D5.8 D5.8 E5.4{ch "G"} D5.8 C5.8 |
+C5.4{ch "F"} C5.4 C5.4{ch "C"} r.4 |
+
+\staff { score }
+\tuning piano
+\clef F4
+\ac r.4 |
+(C3 E3 G3).1 |
+(C3 E3 G3).1 |
+(F3 A3 C4).1 |
+(G2 B2 D3).1 |
+(C3 E3 G3).1 |
+(C3 E3 G3).1 |
+(F3 A3 C4).1 |
+(G2 B2 D3).2 (C3 E3 G3).2 |
+(C3 E3 G3).1 |
+(C3 E3 G3).1 |
+(C3 E3 G3).1 |
+(F3 A3 C4).2 (G2 B2 D3).2 |
+(C3 E3 G3).2 (F3 A3 C4).2 |
+(C3 E3 G3).1 |
+(F3 A3 C4).2 (G2 B2 D3).2 |
+(F3 A3 C4).2 (C3 E3 G3).4 r.4 |
+
+\track ("Acoustic Guitar" "Gtr.") { volume 12 balance 11 }
+\instrument acousticguitarsteel
+\staff { score tabs }
+\tuning (E4 B3 G3 D3 A2 E2)
+\ac r.4 |
+(0.1 1.2 0.3 2.4 3.5).4{ch "C"} (0.1 1.2 0.3 2.4 3.5).4 (0.1 1.2 0.3 2.4 3.5).8 (0.1 1.2 0.3 2.4 3.5).8 (0.1 1.2 0.3 2.4 3.5).4 |
+(0.1 1.2 0.3 2.4 3.5).4 (0.1 1.2 0.3 2.4 3.5).4 (0.1 1.2 0.3 2.4 3.5).8 (0.1 1.2 0.3 2.4 3.5).8 (0.1 1.2 0.3 2.4 3.5).4 |
+(1.1 1.2 2.3 3.4 3.5).4{ch "F"} (1.1 1.2 2.3 3.4 3.5).4 (1.1 1.2 2.3 3.4 3.5).8 (1.1 1.2 2.3 3.4 3.5).8 (1.1 1.2 2.3 3.4 3.5).4 |
+(3.1 0.2 0.3 0.4 2.5 3.6).4{ch "G"} (3.1 0.2 0.3 0.4 2.5 3.6).4 (3.1 0.2 0.3 0.4 2.5 3.6).8 (3.1 0.2 0.3 0.4 2.5 3.6).8 (3.1 0.2 0.3 0.4 2.5 3.6).4 |
+(0.1 1.2 0.3 2.4 3.5).4{ch "C"} (0.1 1.2 0.3 2.4 3.5).4 (0.1 1.2 0.3 2.4 3.5).8 (0.1 1.2 0.3 2.4 3.5).8 (0.1 1.2 0.3 2.4 3.5).4 |
+(0.1 1.2 0.3 2.4 3.5).4 (0.1 1.2 0.3 2.4 3.5).4 (0.1 1.2 0.3 2.4 3.5).8 (0.1 1.2 0.3 2.4 3.5).8 (0.1 1.2 0.3 2.4 3.5).4 |
+(1.1 1.2 2.3 3.4 3.5).4{ch "F"} (1.1 1.2 2.3 3.4 3.5).4 (1.1 1.2 2.3 3.4 3.5).8 (1.1 1.2 2.3 3.4 3.5).8 (1.1 1.2 2.3 3.4 3.5).4 |
+(3.1 0.2 0.3 0.4 2.5 3.6).4{ch "G"} (3.1 0.2 0.3 0.4 2.5 3.6).4 (0.1 1.2 0.3 2.4 3.5).2{ch "C"} |
+(0.1 1.2 0.3 2.4 3.5).4 (0.1 1.2 0.3 2.4 3.5).4 (0.1 1.2 0.3 2.4 3.5).8 (0.1 1.2 0.3 2.4 3.5).8 (0.1 1.2 0.3 2.4 3.5).4 |
+(0.1 1.2 0.3 2.4 3.5).4 (0.1 1.2 0.3 2.4 3.5).4 (0.1 1.2 0.3 2.4 3.5).8 (0.1 1.2 0.3 2.4 3.5).8 (0.1 1.2 0.3 2.4 3.5).4 |
+(0.1 1.2 0.3 2.4 3.5).4 (0.1 1.2 0.3 2.4 3.5).4 (0.1 1.2 0.3 2.4 3.5).8 (0.1 1.2 0.3 2.4 3.5).8 (0.1 1.2 0.3 2.4 3.5).4 |
+(1.1 1.2 2.3 3.4 3.5).4{ch "F"} (1.1 1.2 2.3 3.4 3.5).4 (3.1 0.2 0.3 0.4 2.5 3.6).4{ch "G"} (3.1 0.2 0.3 0.4 2.5 3.6).4 |
+(0.1 1.2 0.3 2.4 3.5).4{ch "C"} (0.1 1.2 0.3 2.4 3.5).4 (1.1 1.2 2.3 3.4 3.5).4{ch "F"} (1.1 1.2 2.3 3.4 3.5).4 |
+(0.1 1.2 0.3 2.4 3.5).4{ch "C"} (0.1 1.2 0.3 2.4 3.5).4 (0.1 1.2 0.3 2.4 3.5).8 (0.1 1.2 0.3 2.4 3.5).8 (0.1 1.2 0.3 2.4 3.5).4 |
+(1.1 1.2 2.3 3.4 3.5).4{ch "F"} (1.1 1.2 2.3 3.4 3.5).4 (3.1 0.2 0.3 0.4 2.5 3.6).4{ch "G"} (3.1 0.2 0.3 0.4 2.5 3.6).4 |
+(1.1 1.2 2.3 3.4 3.5).4{ch "F"} (1.1 1.2 2.3 3.4 3.5).4 (0.1 1.2 0.3 2.4 3.5).4{ch "C"} r.4 |
+
+\track ("Electric Bass" "Bass") { volume 10 balance 6 }
+\instrument electricbassfinger
+\staff { score tabs }
+\tuning (G2 D2 A1 E1)
+\ac r.4 |
+3.3.2 3.4.2 |
+3.3.2 3.4.2 |
+1.4.2 3.3.2 |
+3.4.2 0.2.2 |
+3.3.2 3.4.2 |
+3.3.2 3.4.2 |
+1.4.2 3.3.2 |
+3.4.2 3.3.2 |
+3.3.2 3.4.2 |
+3.3.2 3.4.2 |
+3.3.2 3.4.2 |
+1.4.2 3.4.2 |
+3.3.2 1.4.2 |
+3.3.2 3.4.2 |
+1.4.2 3.4.2 |
+1.4.2 3.3.4 r.4 |
+
+\track ("Drums" "Dr.") { volume 11 balance 8 }
+\instrument percussion
+\staff { score }
+\clef neutral
+\articulation defaults
+\ac HiHatClosed.4 |
+(KickHit CrashHighHit).4 HiHatClosed.4 (SnareHit HiHatClosed).4 HiHatClosed.4 |
+(KickHit HiHatClosed).4 HiHatClosed.4 (SnareHit HiHatClosed).4 HiHatClosed.4 |
+(KickHit HiHatClosed).4 HiHatClosed.4 (SnareHit HiHatClosed).4 HiHatClosed.4 |
+(KickHit HiHatClosed).4 HiHatClosed.4 (SnareHit HiHatClosed).4 HiHatClosed.4 |
+(KickHit CrashHighHit).4 HiHatClosed.4 (SnareHit HiHatClosed).4 HiHatClosed.4 |
+(KickHit HiHatClosed).4 HiHatClosed.4 (SnareHit HiHatClosed).4 HiHatClosed.4 |
+(KickHit HiHatClosed).4 HiHatClosed.4 (SnareHit HiHatClosed).4 HiHatClosed.4 |
+(KickHit HiHatClosed).4 HiHatClosed.4 (SnareHit HiHatClosed).4 HiHatClosed.4 |
+(KickHit CrashHighHit).4 HiHatClosed.4 (SnareHit HiHatClosed).4 HiHatClosed.4 |
+(KickHit HiHatClosed).4 HiHatClosed.4 (SnareHit HiHatClosed).4 HiHatClosed.4 |
+(KickHit HiHatClosed).4 HiHatClosed.4 (SnareHit HiHatClosed).4 HiHatClosed.4 |
+(KickHit HiHatClosed).4 HiHatClosed.4 (SnareHit HiHatClosed).4 HiHatClosed.4 |
+(KickHit CrashHighHit).4 HiHatClosed.4 (SnareHit HiHatClosed).4 HiHatClosed.4 |
+(KickHit HiHatClosed).4 HiHatClosed.4 (SnareHit HiHatClosed).4 HiHatClosed.4 |
+(KickHit HiHatClosed).4 HiHatClosed.4 (SnareHit HiHatClosed).4 HiHatClosed.4 |
+(KickHit HiHatClosed).4 HiHatClosed.4 (KickHit SnareHit CrashHighHit).4 r.4 |

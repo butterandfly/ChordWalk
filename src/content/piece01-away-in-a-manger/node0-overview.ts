@@ -1,0 +1,138 @@
+import type { LearningNode } from '../../types/curriculum';
+import soloTex from './scores/away-in-a-manger.solo.atex?raw';
+import skeletonTex from './scores/away-in-a-manger.skeleton.atex?raw';
+
+export const PIECE01_OVERVIEW_NODE: LearningNode = {
+  id: 'piece01-overview',
+  kind: 'overview',
+  chapterLabel: 'Piece 01 · Node 0',
+  title: '全曲导览与结构地图',
+  subtitle: '拆解 24 小节复用结构，对比极简骨架与完整改编',
+  pages: [
+    {
+      id: 'form-map',
+      kind: 'concept',
+      tabLabel: '结构地图',
+      title: '24 小节结构复用地图',
+      subtitle: '掌握 A/B 复用规律，实际新学材料减半',
+      blocks: [
+        {
+          heading: '曲式结构',
+          body: '全曲 G 大调 3/4 拍，共 24 小节，由引子、两遍主副歌与尾声构成：',
+          formMap: [
+            {
+              label: '引子 Intro',
+              measures: 'm.1–4',
+              harmony: 'G → Gmaj7/F# → Em7 → G/D → C7 → D+',
+              tag: '主材料',
+              tone: 'primary',
+            },
+            {
+              label: 'A1 主歌',
+              measures: 'm.4 弱起–m.8',
+              harmony: 'G → Em7 → C9#11 → Bm7',
+              tag: '复用引子左手',
+              tone: 'reuse',
+            },
+            {
+              label: 'B1 副歌',
+              measures: 'm.8 弱起–m.12',
+              harmony: 'D7 → G/D → D13',
+              tag: '华尔兹低音',
+              tone: 'contrast',
+            },
+            {
+              label: 'A2 主歌',
+              measures: 'm.12 弱起–m.16',
+              harmony: 'G → Em7 → C9#11 → Bm7',
+              tag: 'm.15 旋律微调',
+              tone: 'reuse',
+            },
+            {
+              label: 'B2 高潮',
+              measures: 'm.16 弱起–m.20',
+              harmony: 'D7 → D#dim7 → Em → Am7/G → Ab7 → G',
+              tag: '高潮 · 双音与替代',
+              tone: 'climax',
+            },
+            {
+              label: '尾声 Coda',
+              measures: 'm.21–24',
+              harmony: 'G → Em7 → A7(b9) → D7 → Gmaj7',
+              tag: '左右手角色互换',
+              tone: 'contrast',
+            },
+          ],
+          callout: '学习重点：引子与 A1/A2 左手高度一致，尾声则是引子的左右手镜像互换。',
+        },
+        {
+          heading: '音色与踏板基准',
+          body: '摇篮曲讲究声部层次与干净换踩：',
+          bullets: [
+            '旋律声部（高音）始终比伴奏深一档；引子与尾声控制为 pp',
+            '延音踏板按“落键后立即换踩（切分踏板）”处理，遇和弦低音变化即换',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'preview-demo',
+      kind: 'practice',
+      tabLabel: '全曲示范',
+      songTitle: 'Away in a Manger',
+      versionLabel: 'Away in a Manger · 全曲示范听赏',
+      excludeFromLibrary: true,
+      tex: soloTex,
+      baseBpm: 72,
+      defaultSpeed: 1.0,
+      defaultMetronome: false,
+      defaultCountIn: false,
+      defaultVisibleTracks: [0, 1],
+      trackToggles: [
+        { trackIndex: 0, onLabel: '右手：开', offLabel: '右手：关' },
+        { trackIndex: 1, onLabel: '左手：开', offLabel: '左手：关' },
+      ],
+      todo: {
+        id: 'piece01-n0-demo',
+        pageId: 'preview-demo',
+        title: '听完一遍原谱全曲示范并标记段落转折',
+      },
+    },
+    {
+      id: 'skeleton-compare',
+      kind: 'practice',
+      tabLabel: '骨架对照',
+      optional: true,
+      songTitle: 'Away in a Manger (Skeleton)',
+      versionLabel: 'Fake Book 极简骨架版（m.5–20）',
+      description: '去掉加花、经过低音与借用和弦，对比传统 I-IV-V7 原貌',
+      excludeFromLibrary: true,
+      tex: skeletonTex,
+      baseBpm: 72,
+      defaultSpeed: 1.0,
+      defaultMetronome: false,
+      defaultCountIn: true,
+      defaultVisibleTracks: [0, 1],
+      trackToggles: [
+        { trackIndex: 0, onLabel: '右手：开', offLabel: '右手：关' },
+        { trackIndex: 1, onLabel: '左手：开', offLabel: '左手：关' },
+      ],
+      todo: {
+        id: 'piece01-n0-skeleton',
+        pageId: 'skeleton-compare',
+        optional: true,
+        title: '弹奏极简骨架版，对比编曲色彩差异',
+      },
+    },
+    {
+      id: 'summary',
+      kind: 'summary',
+      tabLabel: '总结',
+      title: '导览完成',
+      subtitle: '',
+      congratsTitle: '已完成全曲导览！',
+      congratsBody: '已建立 24 小节结构地图与织体复用印象，接下来进入分段精练。',
+      nextHint: '下一节点：引子 + A1 段（m.1–8）',
+    },
+  ],
+};

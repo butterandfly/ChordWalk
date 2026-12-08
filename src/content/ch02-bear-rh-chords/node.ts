@@ -1,0 +1,135 @@
+import type { LearningNode } from '../../types/curriculum';
+import accompTex from './scores/bear.accomp.atex?raw';
+import fullBandTex from './scores/bear.full-band.atex?raw';
+import fingeringRhTex from './scores/fingering-rh.atex?raw';
+
+export const CH02_BEAR_RH_CHORDS_NODE: LearningNode = {
+  id: 'ch02-bear-rh-chords',
+  kind: 'lesson',
+  chapterLabel: 'Ch.02 · Lesson 1',
+  title: '右手大三和弦伴奏',
+  subtitle: 'The Bear Went Over the Mountain · 纯伴奏不弹旋律',
+  pages: [
+    {
+      id: 'concept',
+      kind: 'concept',
+      tabLabel: '知识点',
+      title: '纯伴奏模式：右手大三和弦',
+      subtitle: '不弹旋律音符，把精力集中看和弦记号与换把节奏',
+      blocks: [
+        {
+          heading: '怎么看伴奏谱',
+          body: '本曲由虚拟歌手领唱旋律，你只需用右手按出上方标注的大三和弦：',
+          bullets: [
+            '第 1 拍弱起（The）不弹，从第 2 小节 C 和弦（bear）落下',
+            '同和弦跨多个小节时，每小节第 1 拍重新落键保持律动（Fake Book 只在和弦变化处标新字母）',
+            '第 12 小节 m-oun 连音跨拍，F 和弦在第 12、13 小节第 1 拍各弹一次',
+          ],
+          keyboards: [
+            { label: 'C', notes: ['C', 'E', 'G'], root: 'C', badge: '平直' },
+            { label: 'F', notes: ['F', 'A', 'C'], root: 'F', badge: '平直' },
+            { label: 'G', notes: ['G', 'B', 'D'], root: 'G', badge: '平直' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'practice-accomp-slow',
+      kind: 'practice',
+      tabLabel: '伴奏谱',
+      songTitle: 'The Bear Went Over the Mountain',
+      versionLabel: 'The Bear Went Over the Mountain · 双轨伴奏谱',
+      tex: accompTex,
+      baseBpm: 116,
+      defaultSpeed: 0.75,
+      defaultMetronome: true,
+      defaultCountIn: true,
+      defaultVisibleTracks: [0, 1],
+      defaultMutedTracks: [],
+      trackToggles: [
+        { trackIndex: 0, onLabel: '🎤 导唱：开', offLabel: '🔇 导唱：关' },
+        { trackIndex: 1, onLabel: '🎹 示范：开', offLabel: '🔇 示范：关' },
+      ],
+      todo: {
+        id: 'ch02-bear-slow',
+        pageId: 'practice-accomp-slow',
+        title: '完成伴奏谱慢速练习（75%）',
+      },
+    },
+    {
+      id: 'fingering',
+      kind: 'fingering',
+      tabLabel: '指法建议',
+      title: 'The Bear 重点指法',
+      subtitle: '右手固定 1-3-5 平直手架平行移动',
+      intro: '',
+      cards: [
+        {
+          id: 'bear-rh',
+          hand: 'RH',
+          title: '右手：1-3-5 固定手架平移',
+          measures: '第 2–17 小节',
+          summary: 'C、F、G 三个和弦都在白键上，锁住 1-3-5 三度间距直接平移。',
+          tips: ['换和弦时先盯大拇指落点（C4 → F4 → G4），3、5 指自然落键'],
+          snippetTex: fingeringRhTex,
+        },
+      ],
+    },
+    {
+      id: 'practice-sing-along',
+      kind: 'practice',
+      tabLabel: '弹唱伴奏',
+      songTitle: 'The Bear Went Over the Mountain',
+      versionLabel: 'The Bear Went Over the Mountain · 弹唱伴奏',
+      tex: accompTex,
+      baseBpm: 116,
+      defaultSpeed: 1.0,
+      defaultMetronome: false,
+      defaultCountIn: true,
+      defaultVisibleTracks: [0],
+      defaultMutedTracks: [1],
+      trackToggles: [
+        { trackIndex: 0, onLabel: '🎤 导唱：开', offLabel: '🔇 导唱：关' },
+        { trackIndex: 1, onLabel: '🎹 示范：开', offLabel: '🔇 示范：关' },
+      ],
+      todo: {
+        id: 'ch02-bear-comp',
+        pageId: 'practice-sing-along',
+        title: '完成弹唱伴奏原速练习（100%）',
+      },
+    },
+    {
+      id: 'practice-band',
+      kind: 'practice',
+      tabLabel: '乐队伴奏',
+      songTitle: 'The Bear Went Over the Mountain',
+      versionLabel: 'The Bear Went Over the Mountain · 乐队伴奏',
+      tex: fullBandTex,
+      baseBpm: 116,
+      defaultSpeed: 1.0,
+      defaultMetronome: false,
+      defaultCountIn: true,
+      defaultVisibleTracks: [0],
+      defaultMutedTracks: [],
+      trackToggles: [
+        { trackIndex: 1, onLabel: '🎹 钢琴：开', offLabel: '🔇 钢琴：关' },
+        { trackIndex: 0, onLabel: '🎤 导唱：开', offLabel: '🔇 导唱：关' },
+      ],
+      todo: {
+        id: 'ch02-bear-band',
+        pageId: 'practice-band',
+        title: '完成乐队伴奏合奏（关闭钢琴音轨）',
+      },
+    },
+    {
+      id: 'summary',
+      kind: 'summary',
+      tabLabel: '总结',
+      title: '本节总结',
+      subtitle: '',
+      congratsTitle: '已完成 Lesson 1 全部练习！',
+      congratsBody: '已掌握纯右手大三和弦伴奏与看词换和弦。',
+      nextHint: '下一节：Lesson 2 · The Yellow Rose of Texas',
+    },
+  ],
+};

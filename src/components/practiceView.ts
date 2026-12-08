@@ -1,5 +1,5 @@
 import { LayoutMode, synth, model } from '@coderline/alphatab';
-import type { NodePage } from '../types/curriculum';
+import type { NodePage, TrackToggleConfig } from '../types/curriculum';
 import { getSharedPracticePlayer } from '../utils/practicePlayerPool';
 
 type PracticePage = Extract<NodePage, { kind: 'practice' }>;
@@ -8,6 +8,7 @@ export interface PracticeViewOptions {
   container: HTMLElement;
   page: PracticePage;
   isCompleted: boolean;
+  completedTodos?: Record<string, boolean>;
   onToggleTodo: (todoId: string) => void;
   onPrevPage?: () => void;
   onNextPage?: () => void;
@@ -27,22 +28,47 @@ function formatTime(ms: number): string {
 
 export function mountPracticeView(options: PracticeViewOptions): {
   destroy: () => void;
-  updateCompleted: (completed: boolean) => void;
+  updateCompleted: (completed: boolean, completedTodos?: Record<string, boolean>) => void;
 } {
   const { container, page, onToggleTodo, onPrevPage, onNextPage, hideHeader, hideTodoFooter } =
     options;
   let completed = options.isCompleted;
+  let completedMap = options.completedTodos ?? {};
   let currentSpeed = page.defaultSpeed;
   let metronomeOn = Boolean(page.defaultMetronome);
   let countInOn = Boolean(page.defaultCountIn);
-  let loopOn = false;
-  let pianoMuted = false;
+  let loopOn = Boolean(page.defaultLoop);
   let drawerOpen = false;
   let visibleTrackIndices = new Set<number>();
   let muteButtonsByTrack = new Map<number, HTMLButtonElement>();
+  const mutedTracks = new Set<number>(page.defaultMutedTracks ?? []);
+  const effectiveToggles: TrackToggleConfig[] =
+    page.trackToggles && page.trackToggles.length > 0
+      ? page.trackToggles
+      : page.showPianoToggle
+        ? [{ trackIndex: 0, onLabel: '🎹 钢琴：开', offLabel: '🔇 钢琴：关' }]
+        : [];
+  const toggleButtonsByIdx = new Map<number, HTMLButtonElement>();
+  const speedChoices = Array.from(
+    new Set([
+      0.5,
+      0.65,
+      0.75,
+      0.8,
+      0.9,
+      1,
+      1.15,
+      page.defaultSpeed,
+      ...(page.tempoLadder?.map((r) => r.speed) ?? []),
+    ])
+  ).sort((a, b) => a - b);
   let destroyed = false;
 
   const effectiveBpm = () => Math.round(page.baseBpm * currentSpeed);
+  const getToggleTargets = (cfg: TrackToggleConfig): number[] =>
+    cfg.trackIndices && cfg.trackIndices.length > 0 ? cfg.trackIndices : [cfg.trackIndex];
+  const isToggleMuted = (cfg: TrackToggleConfig): boolean =>
+    getToggleTargets(cfg).every((idx) => mutedTracks.has(idx));
 
   container.innerHTML = `
     <div class="practice-layout">
@@ -54,7 +80,24 @@ export function mountPracticeView(options: PracticeViewOptions): {
           <strong class="practice-version-title">${page.versionLabel}</strong>
           <span class="bpm-pill" data-bpm-pill>${effectiveBpm()} BPM</span>
         </div>
-        ${page.description ? `<p class="practice-caption">${page.description}</p>` : ''}
+        ${
+          page.tempoLadder && page.tempoLadder.length > 0
+            ? `<div class="tempo-ladder-bar" role="group" aria-label="速度阶梯">
+          ${page.tempoLadder
+            .map((rung) => {
+              const isRungDone = Boolean(completedMap[rung.id]);
+              const isRungActive = Math.abs(currentSpeed - rung.speed) < 0.001;
+              return `<div class="tempo-rung${isRungActive ? ' is-active' : ''}${isRungDone ? ' is-done' : ''}" data-rung-wrap="${rung.id}" data-rung-val="${rung.speed}">
+                <button type="button" class="tempo-rung-check" data-rung-check="${rung.id}" aria-pressed="${isRungDone}" title="打卡：${rung.label}">${isRungDone ? '✓' : '○'}</button>
+                <button type="button" class="tempo-rung-speed" data-rung-speed="${rung.speed}">${rung.label} (${Math.round(page.baseBpm * rung.speed)})</button>
+              </div>`;
+            })
+            .join('')}
+        </div>`
+            : page.description
+              ? `<p class="practice-caption">${page.description}</p>`
+              : ''
+        }
       </div>`
       }
 
@@ -70,17 +113,23 @@ export function mountPracticeView(options: PracticeViewOptions): {
         </div>
 
         <div class="transport-group-right">
+          ${
+            page.defaultLoop
+              ? `<button type="button" class="btn btn-toggle btn-loop-inline" aria-pressed="${loopOn}" title="循环当前片段">循环</button>`
+              : ''
+          }
           <button type="button" class="btn btn-toggle btn-countin" aria-pressed="${countInOn}">
             预备拍
           </button>
           <button type="button" class="btn btn-toggle btn-metronome" aria-pressed="${metronomeOn}">
             节拍器
           </button>
-          ${
-            page.showPianoToggle
-              ? `<button type="button" class="btn btn-piano-mute" aria-pressed="false" title="打开或关闭钢琴音轨">🎹 钢琴：开</button>`
-              : ''
-          }
+          ${effectiveToggles
+            .map((t, idx) => {
+              const isMuted = isToggleMuted(t);
+              return `<button type="button" class="btn btn-piano-mute${isMuted ? ' is-muted' : ''}" data-toggle-idx="${idx}" aria-pressed="${isMuted}" title="打开或关闭音轨">${isMuted ? t.offLabel : t.onLabel}</button>`;
+            })
+            .join('')}
           <button type="button" class="btn btn-settings-open" aria-expanded="false" title="更多乐谱设置">
             ⚙ 设置
           </button>
@@ -120,11 +169,12 @@ export function mountPracticeView(options: PracticeViewOptions): {
               <label class="field-inline">
                 <span>速度</span>
                 <select class="select-control speed-select" aria-label="播放速度">
-                  <option value="0.5"${currentSpeed === 0.5 ? ' selected' : ''}>50% (${Math.round(page.baseBpm * 0.5)} BPM)</option>
-                  <option value="0.75"${currentSpeed === 0.75 ? ' selected' : ''}>75% (${Math.round(page.baseBpm * 0.75)} BPM)</option>
-                  <option value="0.9"${currentSpeed === 0.9 ? ' selected' : ''}>90% (${Math.round(page.baseBpm * 0.9)} BPM)</option>
-                  <option value="1"${currentSpeed === 1 ? ' selected' : ''}>100% (${page.baseBpm} BPM)</option>
-                  <option value="1.15"${currentSpeed === 1.15 ? ' selected' : ''}>115% (${Math.round(page.baseBpm * 1.15)} BPM)</option>
+                  ${speedChoices
+                    .map(
+                      (spd) =>
+                        `<option value="${spd}"${Math.abs(currentSpeed - spd) < 0.001 ? ' selected' : ''}>${Math.round(spd * 100)}% (${Math.round(page.baseBpm * spd)} BPM)</option>`
+                    )
+                    .join('')}
                 </select>
               </label>
 
@@ -146,7 +196,7 @@ export function mountPracticeView(options: PracticeViewOptions): {
                 </select>
               </label>
 
-              <button type="button" class="btn btn-toggle btn-loop" aria-pressed="false">
+              <button type="button" class="btn btn-toggle btn-loop" aria-pressed="${loopOn}">
                 循环播放
               </button>
             </div>
@@ -188,7 +238,13 @@ export function mountPracticeView(options: PracticeViewOptions): {
   const timeReadout = container.querySelector('.time-readout') as HTMLSpanElement;
   const countInBtn = container.querySelector('.btn-countin') as HTMLButtonElement;
   const metronomeBtn = container.querySelector('.btn-metronome') as HTMLButtonElement;
-  const pianoMuteBtn = container.querySelector<HTMLButtonElement>('.btn-piano-mute');
+  const loopInlineBtn = container.querySelector<HTMLButtonElement>('.btn-loop-inline');
+  container.querySelectorAll<HTMLButtonElement>('[data-toggle-idx]').forEach((btn) => {
+    const idx = Number(btn.dataset.toggleIdx);
+    if (!Number.isNaN(idx)) {
+      toggleButtonsByIdx.set(idx, btn);
+    }
+  });
   const settingsOpenBtn = container.querySelector('.btn-settings-open') as HTMLButtonElement;
 
   const sheetBackdrop = container.querySelector('.sheet-backdrop') as HTMLDivElement;
@@ -231,24 +287,71 @@ export function mountPracticeView(options: PracticeViewOptions): {
     api.isLooping = loopOn;
   }
 
-  function syncPianoMuteButton(): void {
-    if (!pianoMuteBtn) return;
-    pianoMuteBtn.setAttribute('aria-pressed', String(pianoMuted));
-    pianoMuteBtn.classList.toggle('is-muted', pianoMuted);
-    pianoMuteBtn.textContent = pianoMuted ? '🔇 钢琴：关' : '🎹 钢琴：开';
+  function syncAllToggleButtons(): void {
+    for (const [toggleIdx, btn] of toggleButtonsByIdx) {
+      const cfg = effectiveToggles[toggleIdx];
+      if (!cfg) continue;
+      const muted = isToggleMuted(cfg);
+      btn.setAttribute('aria-pressed', String(muted));
+      btn.classList.toggle('is-muted', muted);
+      btn.textContent = muted ? cfg.offLabel : cfg.onLabel;
+    }
   }
 
-  function applyPianoMute(muted: boolean): void {
-    pianoMuted = muted;
-    syncPianoMuteButton();
+  function applyTrackMute(trackIndex: number, muted: boolean): void {
+    if (muted) {
+      mutedTracks.add(trackIndex);
+    } else {
+      mutedTracks.delete(trackIndex);
+    }
+    syncAllToggleButtons();
     const score = api.score;
-    if (!score || score.tracks.length === 0) return;
-    const pianoTrack = score.tracks[0];
-    api.changeTrackMute([pianoTrack], muted);
-    const mixerBtn = muteButtonsByTrack.get(pianoTrack.index);
+    const track = score?.tracks[trackIndex];
+    if (track) {
+      api.changeTrackMute([track], muted);
+    }
+    const mixerBtn = muteButtonsByTrack.get(trackIndex);
     if (mixerBtn) {
       mixerBtn.setAttribute('aria-pressed', String(muted));
     }
+  }
+
+  function applySpeed(nextSpeed: number): void {
+    currentSpeed = nextSpeed;
+    api.playbackSpeed = currentSpeed;
+    if (bpmPill) {
+      bpmPill.textContent = `${effectiveBpm()} BPM`;
+    }
+    if (speedSelect) {
+      speedSelect.value = String(currentSpeed);
+    }
+    container.querySelectorAll<HTMLElement>('[data-rung-val]').forEach((el) => {
+      const val = Number(el.dataset.rungVal);
+      el.classList.toggle('is-active', Math.abs(val - currentSpeed) < 0.001);
+    });
+  }
+
+  function setLoop(nextLoop: boolean): void {
+    loopOn = nextLoop;
+    loopBtn.setAttribute('aria-pressed', String(loopOn));
+    if (loopInlineBtn) {
+      loopInlineBtn.setAttribute('aria-pressed', String(loopOn));
+    }
+    api.isLooping = loopOn;
+  }
+
+  function syncLadderChecks(): void {
+    container.querySelectorAll<HTMLElement>('[data-rung-wrap]').forEach((wrap) => {
+      const rungId = wrap.dataset.rungWrap;
+      if (!rungId) return;
+      const done = Boolean(completedMap[rungId]);
+      wrap.classList.toggle('is-done', done);
+      const checkBtn = wrap.querySelector<HTMLButtonElement>('[data-rung-check]');
+      if (checkBtn) {
+        checkBtn.setAttribute('aria-pressed', String(done));
+        checkBtn.textContent = done ? '✓' : '○';
+      }
+    });
   }
 
   function setDrawerVisible(open: boolean): void {
@@ -271,9 +374,20 @@ export function mountPracticeView(options: PracticeViewOptions): {
   function renderTrackList(score: model.Score, showAll = false): void {
     trackListEl.innerHTML = '';
     muteButtonsByTrack = new Map();
-    visibleTrackIndices = showAll
-      ? new Set(score.tracks.map((t) => t.index))
-      : new Set(score.tracks.length > 0 ? [score.tracks[0].index] : []);
+    if (showAll) {
+      visibleTrackIndices = new Set(score.tracks.map((t) => t.index));
+    } else {
+      const requested = (page.defaultVisibleTracks ?? []).filter(
+        (idx) => idx >= 0 && idx < score.tracks.length
+      );
+      visibleTrackIndices = new Set(
+        requested.length > 0
+          ? requested.map((idx) => score.tracks[idx].index)
+          : score.tracks.length > 0
+            ? [score.tracks[0].index]
+            : []
+      );
+    }
 
     for (const track of score.tracks) {
       const isVisible = visibleTrackIndices.has(track.index);
@@ -316,16 +430,12 @@ export function mountPracticeView(options: PracticeViewOptions): {
       muteBtn.className = 'mini-btn is-mute';
       muteBtn.textContent = 'M';
       muteBtn.title = '静音';
-      muteBtn.setAttribute('aria-pressed', 'false');
+      const isTrackMuted = mutedTracks.has(track.index);
+      muteBtn.setAttribute('aria-pressed', String(isTrackMuted));
       muteButtonsByTrack.set(track.index, muteBtn);
       muteBtn.addEventListener('click', () => {
         const next = muteBtn.getAttribute('aria-pressed') !== 'true';
-        muteBtn.setAttribute('aria-pressed', String(next));
-        api.changeTrackMute([track], next);
-        if (track.index === 0) {
-          pianoMuted = next;
-          syncPianoMuteButton();
-        }
+        applyTrackMute(track.index, next);
       });
 
       const soloBtn = document.createElement('button');
@@ -379,10 +489,11 @@ export function mountPracticeView(options: PracticeViewOptions): {
       api.changeTrackVolume(score.tracks, 1);
       renderTrackList(score, false);
       if (score.tracks.length > 0) {
-        api.renderTracks([score.tracks[0]]);
+        const selected = score.tracks.filter((t) => visibleTrackIndices.has(t.index));
+        api.renderTracks(selected.length > 0 ? selected : [score.tracks[0]]);
       }
-      if (pianoMuted) {
-        applyPianoMute(true);
+      for (const idx of mutedTracks) {
+        applyTrackMute(idx, true);
       }
     }),
 
@@ -444,28 +555,50 @@ export function mountPracticeView(options: PracticeViewOptions): {
     api.metronomeVolume = metronomeOn ? 1 : 0;
   });
 
-  if (pianoMuteBtn) {
-    pianoMuteBtn.addEventListener('click', () => {
-      applyPianoMute(!pianoMuted);
+  for (const [toggleIdx, btn] of toggleButtonsByIdx) {
+    const cfg = effectiveToggles[toggleIdx];
+    if (!cfg) continue;
+    btn.addEventListener('click', () => {
+      const targets = getToggleTargets(cfg);
+      const nextMuted = !isToggleMuted(cfg);
+      for (const idx of targets) {
+        applyTrackMute(idx, nextMuted);
+      }
     });
   }
+
+  if (loopInlineBtn) {
+    loopInlineBtn.addEventListener('click', () => setLoop(!loopOn));
+  }
+
+  container.querySelectorAll<HTMLButtonElement>('[data-rung-speed]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const spd = Number(btn.dataset.rungSpeed);
+      if (!Number.isNaN(spd)) {
+        applySpeed(spd);
+      }
+    });
+  });
+
+  container.querySelectorAll<HTMLButtonElement>('[data-rung-check]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const rungId = btn.dataset.rungCheck;
+      if (rungId) {
+        onToggleTodo(rungId);
+      }
+    });
+  });
 
   settingsOpenBtn.addEventListener('click', () => setDrawerVisible(!drawerOpen));
   settingsCloseBtn.addEventListener('click', () => setDrawerVisible(false));
   sheetBackdrop.addEventListener('click', () => setDrawerVisible(false));
 
   speedSelect.addEventListener('change', () => {
-    currentSpeed = Number(speedSelect.value);
-    api.playbackSpeed = currentSpeed;
-    if (bpmPill) {
-      bpmPill.textContent = `${effectiveBpm()} BPM`;
-    }
+    applySpeed(Number(speedSelect.value));
   });
 
   loopBtn.addEventListener('click', () => {
-    loopOn = !loopOn;
-    loopBtn.setAttribute('aria-pressed', String(loopOn));
-    api.isLooping = loopOn;
+    setLoop(!loopOn);
   });
 
   layoutSelect.addEventListener('change', () => {
@@ -485,8 +618,8 @@ export function mountPracticeView(options: PracticeViewOptions): {
     if (!api.score) return;
     renderTrackList(api.score, true);
     api.renderTracks(api.score.tracks);
-    if (pianoMuted) {
-      applyPianoMute(true);
+    for (const idx of mutedTracks) {
+      applyTrackMute(idx, true);
     }
   });
 
@@ -521,8 +654,12 @@ export function mountPracticeView(options: PracticeViewOptions): {
   loadTex(page.tex);
 
   return {
-    updateCompleted(nextCompleted: boolean) {
+    updateCompleted(nextCompleted: boolean, nextCompletedTodos?: Record<string, boolean>) {
       completed = nextCompleted;
+      if (nextCompletedTodos) {
+        completedMap = nextCompletedTodos;
+        syncLadderChecks();
+      }
       if (todoCheckbox) todoCheckbox.checked = completed;
       if (singleTodoBar) singleTodoBar.classList.toggle('is-done', completed);
     },

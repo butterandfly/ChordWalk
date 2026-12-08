@@ -1,0 +1,135 @@
+import type { LearningNode } from '../../types/curriculum';
+import accompTex from './scores/yellow-rose.accomp.atex?raw';
+import fullBandTex from './scores/yellow-rose.full-band.atex?raw';
+import fingeringCadenceTex from './scores/fingering-cadence.atex?raw';
+
+export const CH02_YELLOW_ROSE_NODE: LearningNode = {
+  id: 'ch02-yellow-rose',
+  kind: 'lesson',
+  chapterLabel: 'Ch.02 · Lesson 2',
+  title: '右手和弦 + 左手根音',
+  subtitle: 'The Yellow Rose of Texas · 引入三角形 D 和弦',
+  pages: [
+    {
+      id: 'concept',
+      kind: 'concept',
+      tabLabel: '知识点',
+      title: '右手和弦 + 左手单音根音',
+      subtitle: '左手补齐低音根音，引入三角形 D 大三和弦',
+      blocks: [
+        {
+          heading: '双手配合与 D 和弦手型',
+          body: '同样不弹旋律，改为右手按大三和弦、左手按单音根音：',
+          bullets: [
+            'G 大调含 1 个升号（F♯），D 和弦中音必须落黑键 F♯',
+            '同和弦跨多个小节时，每小节第 1 拍双手重新落键维持进行曲律动',
+            '第 15–16 小节每 2 拍换一次和弦（G → C → G → D），提前看下一拍字母',
+          ],
+          keyboards: [
+            { label: 'G', notes: ['G', 'B', 'D'], root: 'G', badge: '平直' },
+            { label: 'C', notes: ['C', 'E', 'G'], root: 'C', badge: '平直' },
+            { label: 'D', notes: ['D', 'F#', 'A'], root: 'D', badge: '三角' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'practice-accomp-slow',
+      kind: 'practice',
+      tabLabel: '伴奏谱',
+      songTitle: 'The Yellow Rose of Texas',
+      versionLabel: 'The Yellow Rose of Texas · 双轨伴奏谱',
+      tex: accompTex,
+      baseBpm: 112,
+      defaultSpeed: 0.75,
+      defaultMetronome: true,
+      defaultCountIn: true,
+      defaultVisibleTracks: [0, 1],
+      defaultMutedTracks: [],
+      trackToggles: [
+        { trackIndex: 0, onLabel: '🎤 导唱：开', offLabel: '🔇 导唱：关' },
+        { trackIndex: 1, onLabel: '🎹 示范：开', offLabel: '🔇 示范：关' },
+      ],
+      todo: {
+        id: 'ch02-yr-slow',
+        pageId: 'practice-accomp-slow',
+        title: '完成伴奏谱慢速练习（75%）',
+      },
+    },
+    {
+      id: 'fingering',
+      kind: 'fingering',
+      tabLabel: '指法建议',
+      title: 'Yellow Rose 重点指法',
+      subtitle: '左手 G2–D3 零移位，右手 3 指提前对准 F♯4',
+      intro: '',
+      cards: [
+        {
+          id: 'yr-cadence',
+          hand: 'BOTH',
+          title: '第 14–17 小节两拍快换与手位锚点',
+          measures: '第 14–17 小节',
+          summary: '左手 G2–C3–D3 三音全在 5–2–1 指固定手位内；右手 G 与 C 来回平移，切 D 时中指落黑键 F♯4。',
+          tips: ['左手：G2(5) · C3(2) · D3(1)', '右手：1-3-5 保持三度手架'],
+          snippetTex: fingeringCadenceTex,
+        },
+      ],
+    },
+    {
+      id: 'practice-sing-along',
+      kind: 'practice',
+      tabLabel: '弹唱伴奏',
+      songTitle: 'The Yellow Rose of Texas',
+      versionLabel: 'The Yellow Rose of Texas · 弹唱伴奏',
+      tex: accompTex,
+      baseBpm: 112,
+      defaultSpeed: 1.0,
+      defaultMetronome: false,
+      defaultCountIn: true,
+      defaultVisibleTracks: [0],
+      defaultMutedTracks: [1],
+      trackToggles: [
+        { trackIndex: 0, onLabel: '🎤 导唱：开', offLabel: '🔇 导唱：关' },
+        { trackIndex: 1, onLabel: '🎹 示范：开', offLabel: '🔇 示范：关' },
+      ],
+      todo: {
+        id: 'ch02-yr-comp',
+        pageId: 'practice-sing-along',
+        title: '完成弹唱伴奏原速练习（100%）',
+      },
+    },
+    {
+      id: 'practice-band',
+      kind: 'practice',
+      tabLabel: '乐队伴奏',
+      songTitle: 'The Yellow Rose of Texas',
+      versionLabel: 'The Yellow Rose of Texas · 乐队伴奏',
+      tex: fullBandTex,
+      baseBpm: 112,
+      defaultSpeed: 1.0,
+      defaultMetronome: false,
+      defaultCountIn: true,
+      defaultVisibleTracks: [0],
+      defaultMutedTracks: [],
+      trackToggles: [
+        { trackIndex: 1, onLabel: '🎹 钢琴：开', offLabel: '🔇 钢琴：关' },
+        { trackIndex: 0, onLabel: '🎤 导唱：开', offLabel: '🔇 导唱：关' },
+      ],
+      todo: {
+        id: 'ch02-yr-band',
+        pageId: 'practice-band',
+        title: '完成乐队伴奏合奏（关闭钢琴音轨）',
+      },
+    },
+    {
+      id: 'summary',
+      kind: 'summary',
+      tabLabel: '总结',
+      title: '本节总结',
+      subtitle: '',
+      congratsTitle: '已完成 Lesson 2 全部练习！',
+      congratsBody: '已掌握右手大三和弦配左手单音根音，以及三角形 D 和弦。',
+      nextHint: '下一节：Lesson 3 · Simple Gifts',
+    },
+  ],
+};

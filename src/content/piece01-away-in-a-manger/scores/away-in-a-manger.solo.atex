@@ -1,0 +1,65 @@
+\title "Away in a Manger"
+\subtitle "Arr. Martha Mier · G Major"
+\tempo 72
+\ts (3 4)
+\ks G
+
+\track ("Piano RH" "RH") { volume 16 balance 8 }
+\instrument acousticgrandpiano
+\staff { score }
+\tuning piano
+\clef G2
+\section ("Intro") D5.2{d ch "G" dy pp} |
+B4.2{d ch "Em7"} |
+\tempo 62 Bb4.4{d ch "C7" txt "rit."} A4.8 G4.8 E4.8 |
+D4.2{ch "D+" fermata (medium 1.5)} D5.4{dy mp txt "a tempo"} |
+\tempo 72 \section ("A1") D5.4{d ch "G"} C5.8 B4.4 |
+B4.4{ch "Em7"} A4.4 G4.4{ch "G/D"} |
+G4.8{ch "C9#11"} C4.8 (D4 F#4).4 E4.4 |
+(B3 D4).2{ch "Bm7"} D4.4{ch "G"} |
+\section ("B1") D4.4{d ch "D7"} E4.8 D4.4 |
+D4.4{ch "D7"} A4.4 F#4.4 |
+E4.4{ch "G/D"} D4.4 G4.4 |
+(F#4 B4).2{ch "D13"} D5.4{dy mf} |
+\section ("A2") D5.4{d ch "G"} C5.8 B4.4 |
+B4.4{ch "Em7"} A4.4 G4.4{ch "G/D"} |
+G4.8{ch "C9#11"} C4.8 D4.8 E4.8 (D4 F#4).8 E4.8 |
+(B3 D4).2{ch "Bm7"} D4.4{ch "G"} |
+\section ("B2") C5.4{d ch "D7"} B4.8 A4.4{ch "D#dim7"} |
+(G4 B4).4{ch "Em"} (F#4 A4).4 (E4 G4).4 |
+(C4 A4).4{ch "Am7/G"} E4.4 F#4.4{ch "Ab7"} |
+(B3 G4).2{d ch "G" dy mp} |
+\section ("Coda") (G5 B5).4{ch "G" dy pp} (G5 B5).4 (F#5 G5 B5).4{ch "Gmaj7/F#"} |
+(E5 G5 B5).4{ch "Em7"} (E5 G5 B5).4 (D5 G5 B5).4{ch "G/D"} |
+\tempo 60 (C#5 Bb5).8{ch "A7b9" txt "rit."} A5.8 G5.8 E5.8 D5.8{ch "D7"} A5.8 |
+G5.2{d ch "Gmaj7" fermata (medium 1.5)} |
+
+\track ("Piano LH" "LH") { volume 14 balance 8 }
+\instrument acousticgrandpiano
+\staff { score }
+\tuning piano
+\clef F4
+(G3 B3).4{spd} (G3 B3).4 (F#3 G3 B3).4{spu spd} |
+(E3 G3 B3).4{spu spd} (E3 G3 B3).4 (D3 G3 B3).4{spu spd} |
+C3.8{spu spd} G3.8 Bb3.2 |
+D3.8{spu spd} F#3.8 A#3.2{spu} |
+(G3 B3).4{spd} (G3 B3).4 (F#3 G3 B3).4{spu spd} |
+(E3 G3 B3).2{spu spd} (D3 G3 B3).4{spu spd} |
+(C3 Bb3).2{d spu spd} |
+B2.8{spu spd} F#3.8 A3.4 G3.4{spu spd} |
+D3.4{spu spd} (F#3 C4).2 |
+D3.4{spu spd} (F#3 C4).2 |
+D3.4{spu spd} (G3 B3).2 |
+D3.4{spu spd} C4.2 |
+(G3 B3).4{spu spd} (G3 B3).4 (F#3 G3 B3).4{spu spd} |
+(E3 G3 B3).2{spu spd} (D3 G3 B3).4{spu spd} |
+(C3 Bb3).2{d spu spd} |
+B2.8{spu spd} F#3.8 A3.4 G3.4{spu spd} |
+D3.4{spu spd} (F#3 C4).4 D#3.4{spu spd} |
+(E3 B3).2{d spu spd} |
+G3.2{spu spd} (Ab2 Eb3).4{spu spd} |
+(G2 D3).4{spu spd} (G2 D3).4 (G2 D3).4 |
+G2.8{spu spd} D3.8 G3.2 |
+E3.8{spu spd} B3.8 E4.2 |
+(A2 G3).2{spu spd} (D3 C4).4{spu spd} |
+G2.4{spu spd} D3.4 (F#3 G3 B3).4{spu} |

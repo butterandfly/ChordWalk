@@ -1,0 +1,73 @@
+\title "The Yellow Rose of Texas"
+\subtitle "Accompaniment · G Major"
+\tempo 112
+\ts (4 4)
+\ks G
+
+\track ("Guide Melody" "Lead") { volume 16 balance 8 }
+\instrument 4
+\staff { score }
+\tuning piano
+\clef G2
+\lyrics "There's a yel- low rose in Tex- as that I am goin' to see. No oth- er fel- low loves her, no- bod- y, on- ly me. She cried so when I left her, it like to broke my heart, and if I ev- er find her, we nev- er- more will part."
+\ac D4.8{dy fff} C4.8 |
+B3.4{ch "G"} D4.4 D4.4 D4.4 |
+E4.4 D4.2 C4.4 |
+B3.4 D4.4 G4.4{d} A4.8 |
+B4.2 r.4 B4.4 |
+B4.4 D4.4 D4.4 B4.4 |
+B4.4{ch "D"} A4.2 G4.4 |
+F#4.4 G4.4 A4.4{d} B4.8 |
+A4.2 r.4 D4.4 |
+B3.4{ch "G"} D4.4 D4.4 D4.4 |
+E4.4 D4.2 C4.4 |
+B3.4{d} D4.8 G4.4 A4.4 |
+B4.2 r.4 D4.4 |
+D4.4{ch "D"} C5.4 C5.4 C5.4 |
+C5.4{ch "G"} B4.4 B4{t}.4{ch "C"} A4.4 |
+G4.4{d ch "G"} D4.8 B4.4{ch "D"} A4.4 |
+G4.2{d ch "G"} r.4 |
+
+\track ("Piano Chords" "Pno.") { volume 12 balance 8 }
+\instrument acousticgrandpiano
+\staff { score }
+\tuning piano
+\clef G2
+\ac r.4 |
+(G3 B3 D4).1{ch "G" dy mf} |
+(G3 B3 D4).1 |
+(G3 B3 D4).1 |
+(G3 B3 D4).1 |
+(G3 B3 D4).1 |
+(D4 F#4 A4).1{ch "D"} |
+(D4 F#4 A4).1 |
+(D4 F#4 A4).1 |
+(G3 B3 D4).1{ch "G"} |
+(G3 B3 D4).1 |
+(G3 B3 D4).1 |
+(G3 B3 D4).1 |
+(D4 F#4 A4).1{ch "D"} |
+(G3 B3 D4).2{ch "G"} (C4 E4 G4).2{ch "C"} |
+(G3 B3 D4).2{ch "G"} (D4 F#4 A4).2{ch "D"} |
+(G3 B3 D4).2{d ch "G"} r.4 |
+
+\staff { score }
+\tuning piano
+\clef F4
+\ac r.4 |
+G2.1{dy mf} |
+G2.1 |
+G2.1 |
+G2.1 |
+G2.1 |
+D3.1 |
+D3.1 |
+D3.1 |
+G2.1 |
+G2.1 |
+G2.1 |
+G2.1 |
+D3.1 |
+G2.2 C3.2 |
+G2.2 D3.2 |
+G2.2{d} r.4 |

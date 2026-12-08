@@ -1,0 +1,20 @@
+\title "Oh, Susannah"
+\subtitle "Fake Book · C Major"
+\tempo 112
+\ts (4 4)
+\ks C
+
+\track ("Melody" "Mel.")
+\instrument acousticgrandpiano
+\staff { score }
+\tuning piano
+\clef G2
+\ac C4.8 D4.8 |
+E4.8{ch "C"} G4.8 G4.8 A4.8 G4.8 E4.8 C4.8 D4.8 |
+E4.8 E4.8 D4.8 C4.8 D4.4{ch "G"} C4.8 D4.8 |
+E4.8{ch "C"} G4.8 G4.8 A4.8 G4.8 E4.8 C4.8 D4.8 |
+E4.8 E4.8 D4.8{ch "G"} D4.8 C4.2{ch "C"} |
+F4.4{ch "F"} F4.4 A4.8 A4.4 A4.8 |
+G4.8{d ch "C"} G4.16 E4.8 C4.8 D4.4{ch "G"} C4.8 D4.8 |
+E4.8{ch "C"} G4.8 G4.8 A4.8 G4.8 E4.8 C4.8 D4.8 |
+E4.8 E4.8 D4.8{ch "G"} D4.8 C4.4{ch "C"} r.4 |
