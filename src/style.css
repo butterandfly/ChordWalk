@@ -2128,3 +2128,30 @@ body,
 .tempo-rung.is-active .tempo-rung-speed {
   color: var(--accent);
 }
+
+/* Compact touch controls for the ensemble studio */
+.jb-tools,.jb-auto {
+  display:flex; flex-wrap:wrap; align-items:center; gap:6px;
+  padding:6px 14px; background:var(--bg-surface);
+}
+.jb-tools:has(> [hidden]:only-child) { display:none }
+.jb-modes:not([hidden]) { display:flex; gap:4px }
+.jb-tools button,.jb-auto select {
+  border:1px solid var(--border-subtle); background:transparent; color:inherit;
+  border-radius:10px; min-height:38px; padding:0 11px; font:inherit; font-size:.86rem;
+  touch-action:manipulation; cursor:pointer;
+}
+.jb-tools button[aria-pressed=true] { background:#146954; color:white; border-color:#146954 }
+.jb-speed { justify-content:center; font-variant-numeric:tabular-nums; font-size:.82rem }
+.jb-speed button { padding:0 8px }
+.jb-tools [data-stage] { margin-left:auto }
+.practice-layout.jb-stage {
+  position:fixed; inset:0; z-index:1000; background:var(--bg-surface);
+  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+.jb-stage :is(.practice-header-strip,.single-todo-bar,.jb-speed) { display:none }
+.practice-layout:has(.jb-tools) .transport-group-right { flex-wrap:wrap }
+@media (max-width:740px) {
+  .jb-speed { flex-wrap:nowrap; overflow-x:auto; justify-content:flex-start; white-space:nowrap }
+  .jb-tools { padding:4px 6px; gap:4px }
+}

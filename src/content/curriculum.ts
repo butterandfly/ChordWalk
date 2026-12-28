@@ -11,6 +11,7 @@ import { CH02_BATTLE_HYMN_NODE } from './ch02-battle-hymn/node';
 import { CH02_OH_SUSANNAH_NODE } from './ch02-oh-susannah/node';
 import { CH02_CAMPTOWN_RACES_NODE } from './ch02-camptown-races/node';
 import { UNIT_03_AWAY_IN_A_MANGER } from './piece01-away-in-a-manger/unit';
+import { JINGLE_BELLS } from './piece02-jingle-bells/unit';
 
 export type PracticeNodePage = Extract<NodePage, { kind: 'practice' }>;
 
@@ -63,6 +64,7 @@ export const CURRICULUM_UNITS: LearningUnit[] = [
   UNIT_01_LH_ROOTS_FIFTHS,
   UNIT_02_MAJOR_CHORDS,
   UNIT_03_AWAY_IN_A_MANGER,
+  JINGLE_BELLS,
 ];
 
 export const CURRICULUM_NODES: LearningNode[] = CURRICULUM_UNITS.flatMap((u) => u.nodes);
@@ -92,7 +94,7 @@ export function isPageOptional(page: NodePage): boolean {
 export function getNodeTodos(node: LearningNode): PracticeTodo[] {
   const todos: PracticeTodo[] = [];
   for (const page of node.pages) {
-    if (page.kind === 'practice') {
+    if (page.kind === 'practice' && !page.listenOnly) {
       todos.push(page.todo);
     }
   }
@@ -103,7 +105,7 @@ export function getNodeCoreTodos(node: LearningNode): PracticeTodo[] {
   if (node.optional) return [];
   const todos: PracticeTodo[] = [];
   for (const page of node.pages) {
-    if (page.kind === 'practice' && !isPageOptional(page)) {
+    if (page.kind === 'practice' && !page.listenOnly && !isPageOptional(page)) {
       todos.push(page.todo);
     }
   }
@@ -113,7 +115,7 @@ export function getNodeCoreTodos(node: LearningNode): PracticeTodo[] {
 export function getNodeOptionalTodos(node: LearningNode): PracticeTodo[] {
   const todos: PracticeTodo[] = [];
   for (const page of node.pages) {
-    if (page.kind === 'practice' && (node.optional || isPageOptional(page))) {
+    if (page.kind === 'practice' && !page.listenOnly && (node.optional || isPageOptional(page))) {
       todos.push(page.todo);
     }
   }

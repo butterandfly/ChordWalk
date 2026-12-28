@@ -436,6 +436,9 @@ function renderNodeShellView(unit: LearningUnit, node: LearningNode, activePage:
   const { done, total, pct } = getNodeProgress(node, progress.completedTodos);
   const pageIndex = node.pages.findIndex((p) => p.id === activePage.id);
   const prevPage = pageIndex > 0 ? node.pages[pageIndex - 1] : undefined;
+  const followingNode = unit.nodes[unit.nodes.indexOf(node)+1];
+  const continueLesson = activePage.kind === 'practice' && activePage.studio && followingNode && !followingNode.optional
+    ? () => openNode(unit.id, followingNode.id, followingNode.pages[0].id) : undefined;
   const nextPage =
     pageIndex >= 0 && pageIndex + 1 < node.pages.length ? node.pages[pageIndex + 1] : undefined;
 
@@ -456,7 +459,7 @@ function renderNodeShellView(unit: LearningUnit, node: LearningNode, activePage:
                   ? `<button type="button" class="btn btn-toggle btn-wakelock" data-wakelock-btn aria-pressed="${wakeLockActive}">${wakeLockActive ? '☀ 常亮开' : '☀ 防息屏'}</button>`
                   : ''
               }
-              <span class="progress-pill${total > 0 && done === total ? ' is-complete' : ''}" data-node-progress>${pct}% (${done}/${total})</span>
+              <span class="progress-pill${total > 0 && done === total ? ' is-complete' : ''}" data-node-progress ${total ? "" : 'style="display:none"'}>${pct}% (${done}/${total})</span>
             </div>
           </div>
 
@@ -515,7 +518,7 @@ function renderNodeShellView(unit: LearningUnit, node: LearningNode, activePage:
       completedTodos: progress.completedTodos,
       onToggleTodo: handleToggleTodo,
       onPrevPage: prevPage ? () => openNode(unit.id, node.id, prevPage.id) : undefined,
-      onNextPage: nextPage ? () => openNode(unit.id, node.id, nextPage.id) : undefined,
+      onNextPage: nextPage ? () => openNode(unit.id, node.id, nextPage.id) : continueLesson,
     });
     cleanupView = practiceHandle.destroy;
     syncActivePageProgress = () => {

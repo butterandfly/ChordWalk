@@ -93,6 +93,8 @@ export type NodePage =
       defaultMutedTracks?: number[];
       trackToggles?: TrackToggleConfig[];
       excludeFromLibrary?: boolean;
+      listenOnly?: boolean;
+      studio?: { mode?: "demo" | "guide" | "stage"; concert?: boolean; clips?: { label: string; tex: string; band?: string }[] };
       todo: PracticeTodo;
     }
   | {

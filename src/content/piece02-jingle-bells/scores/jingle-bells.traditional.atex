@@ -1,0 +1,91 @@
+\title "Jingle Bells"
+\subtitle "James Pierpont · Traditional style · ChordWalk · Merrily"
+\tempo 112
+\ts (4 4)
+\ks C
+
+\track ("Right" "Rig") { volume 16 balance 8 }
+\instrument 0
+\staff { score }
+\tuning piano
+\clef G2
+E4.4 E4.4 E4.2 |
+E4.4 G4.4 C4.4 D4.4 |
+G3.4 E4.4 D4.4 C4.4 |
+G3.2{d} G3.8 G3.8 |
+G3.4 E4.4 D4.4 C4.4 |
+A3.1 |
+A3.4 F4.4 E4.4 D4.4 |
+B3.1 |
+G4.4 G4.4 F4.4 D4.4 |
+(C4 E4).2{d} r.4 |
+G3.4 E4.4 D4.4 C4.4 |
+G3.1 |
+G3.4 E4.4 D4.4 C4.4 |
+A3.2{d} A3.4 |
+A3.4 F4.4 E4.4 D4.4 |
+G4.4 G4.4 G4.4 G4.4 |
+A4.4 G4.4 F4.4 D4.4 |
+C4.2 G4.2 |
+E4.4 E4.4 E4.2 |
+E4.4 E4.4 E4.2 |
+E4.4 G4.4 C4.4{d} D4.8 |
+(C4 E4).1 |
+F4.4 F4.4 F4.4 F4.4 |
+F4.4 E4.4 E4.4 E4.8 E4.8 |
+E4.4 D4.4 D4.4 E4.4 |
+D4.2 G4.2 |
+E4.4 E4.4 E4.2 |
+E4.4 E4.4 E4.2 |
+E4.4 G4.4 C4.4{d} D4.8 |
+(C4 E4).1 |
+F4.4 F4.4 F4.4 F4.4 |
+F4.4 E4.4 E4.4 E4.8 E4.8 |
+G4.4 G4.4 F4.4 D4.4 |
+C4.1 |
+F4.4 E4.4 D4.4 C4.4 |
+D4.2 B3.2 |
+C4.1 |
+
+\track ("Left" "Lef") { volume 13 balance 8 }
+\instrument 0
+\staff { score }
+\tuning piano
+\clef F4
+C3.4 (E3 G3).4 G2.4 (E3 G3).4 |
+C3.4 (E3 G3).4 G2.4 (E3 G3).4 |
+C3.4 (E3 G3).4 G2.4 (E3 G3).4 |
+C3.4 (E3 G3).4 G2.4 (E3 G3).4 |
+C3.4 (E3 G3).4 G2.4 (E3 G3).4 |
+F2.4 (A2 C3).4 C3.4 (A2 C3).4 |
+F2.4 (A2 C3).4 C3.4 (A2 C3).4 |
+G2.4 (B2 D3).4 D3.4 (B2 F3).4 |
+G2.4 (B2 D3).4 D3.4 (B2 F3).4 |
+C3.4 (E3 G3).4 G2.4 (E3 G3).4 |
+C3.4 (E3 G3).4 G2.4 (E3 G3).4 |
+C3.4 (E3 G3).4 G2.4 (E3 G3).4 |
+C3.4 (E3 G3).4 G2.4 (E3 G3).4 |
+F2.4 (A2 C3).4 C3.4 (A2 C3).4 |
+F2.4 (A2 C3).4 C3.4 (A2 C3).4 |
+G2.4 (B2 D3).4 D3.4 (B2 F3).4 |
+G2.4 (B2 D3).4 D3.4 (B2 F3).4 |
+C3.4 (E3 G3).4 G2.4 (B2 D3).4 |
+C3.4 (E3 G3).4 G2.4 (E3 G3).4 |
+C3.4 (E3 G3).4 G2.4 (E3 G3).4 |
+C3.4 (E3 G3).4 G2.4 (E3 G3).4 |
+C3.4 (E3 G3).4 G2.4 (E3 G3).4 |
+F2.4 (A2 C3).4 C3.4 (A2 C3).4 |
+C3.4 (E3 G3).4 G2.4 (E3 G3).4 |
+D3.4 (F3 A3).4 A2.4 (F3 A3).4 |
+G2.4 (B2 D3).4 D3.4 (B2 F3).4 |
+C3.4 (E3 G3).4 G2.4 (E3 G3).4 |
+C3.4 (E3 G3).4 G2.4 (E3 G3).4 |
+C3.4 (E3 G3).4 G2.4 (E3 G3).4 |
+C3.4 (E3 G3).4 G2.4 (E3 G3).4 |
+F2.4 (A2 C3).4 C3.4 (A2 C3).4 |
+C3.4 (E3 G3).4 G2.4 (E3 G3).4 |
+G2.4 (B2 D3).4 D3.4 (B2 F3).4 |
+C3.4 (E3 G3).4 G2.4 (E3 G3).4 |
+F2.4 (A2 C3).4 C3.4 (A2 C3).4 |
+G2.4 (B2 D3).4 D3.4 (B2 F3).4 |
+(C3 E3 G3).1 |

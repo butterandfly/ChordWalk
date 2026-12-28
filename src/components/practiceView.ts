@@ -32,6 +32,14 @@ export function mountPracticeView(options: PracticeViewOptions): {
 } {
   const { container, page, onToggleTodo, onPrevPage, onNextPage, hideHeader, hideTodoFooter } =
     options;
+  const studio = page.studio;
+  const clips = studio?.clips ?? [];
+  let clipIndex = 0;
+  let withBand = !!studio?.mode;
+  let pianoLevel = studio?.mode === 'stage' ? 0 : studio?.mode === 'demo' ? 1 : 0.25;
+  let fingers = true;
+  let repeats = 0;
+  const presets = [40,50,60,70,80,90,100,110,120];
   let completed = options.isCompleted;
   let completedMap = options.completedTodos ?? {};
   let currentSpeed = page.defaultSpeed;
@@ -51,6 +59,7 @@ export function mountPracticeView(options: PracticeViewOptions): {
   const toggleButtonsByIdx = new Map<number, HTMLButtonElement>();
   const speedChoices = Array.from(
     new Set([
+      ...(studio ? presets.map(p => p/100) : []),
       0.5,
       0.65,
       0.75,
@@ -101,8 +110,21 @@ export function mountPracticeView(options: PracticeViewOptions): {
       </div>`
       }
 
+      ${studio ? `<div class="jb-tools">
+        ${clips.map((c,i)=>`<button data-clip="${i}" aria-pressed="${!i}">${c.label}</button>`).join('')}
+        ${clips[0]?.band ? '<button data-band aria-pressed="false">乐队</button>' : ''}
+        <span class="jb-modes" ${withBand?'':'hidden'}>${['示范','陪练','演出'].map((name,i)=>
+          `<button data-level="${[1,.25,0][i]}" aria-pressed="${pianoLevel===[1,.25,0][i]}">${name}</button>`).join('')}</span>
+        ${page.tex.includes('txt "') ? '<button data-fingers aria-pressed="true">指法</button>' : ''}
+        ${studio.concert ? '<button data-stage aria-pressed="false">全屏演奏</button>' : ''}
+      </div>` : ''}
       <div class="score-stage-slot"></div>
 
+      ${studio ? `<div class="jb-tools jb-speed">
+        <button data-step="-5">−5</button>
+        ${presets.map(p=>`<button data-rung-speed="${p/100}" aria-pressed="${currentSpeed===p/100}">${p}%</button>`).join('')}
+        <button data-step="5">+5</button><strong data-tempo>${effectiveBpm()} BPM</strong>
+      </div>` : ''}
       <section class="transport-dock transport-dock-clean" aria-label="乐谱播放控制栏">
         <div class="transport-group-left">
           <button type="button" class="btn btn-primary btn-play" disabled>
@@ -114,7 +136,7 @@ export function mountPracticeView(options: PracticeViewOptions): {
 
         <div class="transport-group-right">
           ${
-            page.defaultLoop
+            studio || page.defaultLoop
               ? `<button type="button" class="btn btn-toggle btn-loop-inline" aria-pressed="${loopOn}" title="循环当前片段">循环</button>`
               : ''
           }
@@ -140,7 +162,7 @@ export function mountPracticeView(options: PracticeViewOptions): {
         hideTodoFooter
           ? ''
           : `<footer class="single-todo-bar${completed ? ' is-done' : ''}" aria-label="本页打卡与翻页">
-        <label class="todo-check-label">
+        <label class="todo-check-label" ${page.listenOnly ? 'style="display:none"' : ''}>
           <input type="checkbox" class="todo-checkbox" ${completed ? 'checked' : ''} />
           <div class="todo-text">
             <div class="todo-title">${page.todo.title}</div>
@@ -163,6 +185,12 @@ export function mountPracticeView(options: PracticeViewOptions): {
         </div>
 
         <div class="sheet-body">
+          ${studio ? `<div class="sheet-section jb-auto">
+            <label><input type="checkbox" data-auto> 循环加速</label>
+            <label>每 <select data-every><option>1</option><option selected>2</option><option>3</option><option>4</option></select> 遍</label>
+            <label>增加 <select data-increment><option>2</option><option selected>5</option><option>10</option></select>%</label>
+            <label>上限 <select data-limit>${presets.map(p=>`<option ${p===90?'selected':''}>${p}</option>`).join('')}</select>%</label>
+          </div>` : ''}
           <div class="sheet-section">
             <div class="sheet-section-title"><span>播放与显示</span></div>
             <div class="sheet-display-grid">
@@ -317,12 +345,23 @@ export function mountPracticeView(options: PracticeViewOptions): {
   }
 
   function applySpeed(nextSpeed: number): void {
+    repeats = 0;
     currentSpeed = nextSpeed;
+    const tempo = container.querySelector('[data-tempo]');
+    if (tempo) tempo.textContent = effectiveBpm()+' BPM';
+    container.querySelectorAll<HTMLElement>('[data-rung-speed]').forEach(btn =>
+      btn.setAttribute('aria-pressed',String(Number(btn.dataset.rungSpeed)===currentSpeed)));
     api.playbackSpeed = currentSpeed;
     if (bpmPill) {
       bpmPill.textContent = `${effectiveBpm()} BPM`;
     }
     if (speedSelect) {
+      if (studio && !Array.from(speedSelect.options).some(o=>Number(o.value)===currentSpeed)) {
+        speedSelect.querySelector('[data-custom]')?.remove();
+        const opt = new Option(effectiveBpm()+' BPM',String(currentSpeed));
+        opt.dataset.custom = 'true';
+        speedSelect.add(opt);
+      }
       speedSelect.value = String(currentSpeed);
     }
     container.querySelectorAll<HTMLElement>('[data-rung-val]').forEach((el) => {
@@ -332,6 +371,8 @@ export function mountPracticeView(options: PracticeViewOptions): {
   }
 
   function setLoop(nextLoop: boolean): void {
+    repeats = 0;
+    if (!nextLoop && auto) auto.checked = false;
     loopOn = nextLoop;
     loopBtn.setAttribute('aria-pressed', String(loopOn));
     if (loopInlineBtn) {
@@ -474,6 +515,62 @@ export function mountPracticeView(options: PracticeViewOptions): {
     }
   }
 
+  const auto = container.querySelector<HTMLInputElement>('[data-auto]');
+  const selectNumber = (key:string) => Number(container.querySelector<HTMLSelectElement>('[data-'+key+']')?.value);
+  const layout = container.querySelector<HTMLElement>('.practice-layout')!;
+  auto?.addEventListener('change',()=>{ if(auto.checked) setLoop(true); });
+
+  function setPianoLevel(level: number) {
+    pianoLevel = level;
+    container.querySelectorAll<HTMLElement>('[data-level]').forEach(b=>
+      b.setAttribute('aria-pressed',String(Number(b.dataset.level)===level)));
+    const piano = api.score?.tracks.slice(0,2) ?? [];
+    api.changeTrackVolume(piano,level || 1);
+    for (const track of piano) {
+      applyTrackMute(track.index,level===0);
+      const slider = trackListEl.querySelectorAll<HTMLInputElement>('input[type=range]')[track.index];
+      if (slider) slider.value = String((level || 1)*track.playbackInfo.volume);
+    }
+  }
+  function refreshScore() {
+    api.stop();
+    api.playbackRange = null;
+    repeats = 0;
+    shared.stageEl.scrollTop = 0;
+    const clip = clips[clipIndex];
+    const source = clip ? (withBand && clip.band ? clip.band : clip.tex) : page.tex;
+    texEditor.value = fingers ? source : source.replace(/txt "[1-5/]+"/g,'').replace(/\{\s*\}/g,'');
+    container.querySelectorAll<HTMLElement>('[data-clip]').forEach(b=>
+      b.setAttribute('aria-pressed',String(Number(b.dataset.clip)===clipIndex)));
+    const modes = container.querySelector<HTMLElement>('.jb-modes');
+    if (modes) modes.hidden = !withBand;
+    loadTex(texEditor.value);
+  }
+  layout.addEventListener('click', event=>{
+    const btn = (event.target as HTMLElement).closest('button');
+    if (!btn || !studio) return;
+    const d = btn.dataset;
+    if (d.step) applySpeed(Math.min(1.2,Math.max(.4,(effectiveBpm()+Number(d.step))/page.baseBpm)));
+    if (d.level) setPianoLevel(Number(d.level));
+    if (d.clip) { clipIndex=Number(d.clip); refreshScore(); }
+    if ('band' in d) {
+      withBand=!withBand;
+      btn.setAttribute('aria-pressed',String(withBand));
+      mutedTracks.clear();
+      refreshScore();
+    }
+    if ('fingers' in d) {
+      fingers=!fingers;
+      btn.setAttribute('aria-pressed',String(fingers));
+      refreshScore();
+    }
+    if ('stage' in d) {
+      const active = layout.classList.toggle('jb-stage');
+      btn.textContent = active ? '退出全屏' : '全屏演奏';
+      btn.setAttribute('aria-pressed',String(active));
+    }
+  });
+
   // alphaTab events (scoped to this view mount and unsubscribed on destroy)
   const unsubscribers: Array<() => void> = [
     api.error.on((err) => {
@@ -484,10 +581,18 @@ export function mountPracticeView(options: PracticeViewOptions): {
 
     api.scoreLoaded.on((score) => {
       if (destroyed) return;
+      // alphaTex selects the standard kit for percussion. Select the
+      // GeneralUser brush kit before alphaTab generates the backing MIDI.
+      if (withBand) {
+        for (const track of score.tracks) {
+          if (track.isPercussion) track.playbackInfo.program = 40;
+        }
+      }
       api.changeTrackMute(score.tracks, false);
       api.changeTrackSolo(score.tracks, false);
       api.changeTrackVolume(score.tracks, 1);
       renderTrackList(score, false);
+      if (withBand) setPianoLevel(pianoLevel);
       if (score.tracks.length > 0) {
         const selected = score.tracks.filter((t) => visibleTrackIndices.has(t.index));
         api.renderTracks(selected.length > 0 ? selected : [score.tracks[0]]);
@@ -507,6 +612,7 @@ export function mountPracticeView(options: PracticeViewOptions): {
 
     api.playerReady.on(() => {
       if (destroyed) return;
+      if (withBand && api.score) setPianoLevel(pianoLevel);
       syncPlayerDefaults();
       playBtn.disabled = false;
       stopBtn.disabled = false;
@@ -519,6 +625,16 @@ export function mountPracticeView(options: PracticeViewOptions): {
       playLabel.textContent = isPlaying ? '⏸ 暂停' : '▶ 播放';
     }),
 
+    api.playerFinished.on(()=>{
+      if (destroyed || !studio) return;
+      if (!loopOn && studio.concert) {
+        requestAnimationFrame(()=>{ if(!destroyed) playLabel.textContent='▶ 再演一次'; });
+      }
+      if (loopOn && auto?.checked && ++repeats >= selectNumber('every')) {
+        const limit = selectNumber('limit')/100;
+        if (currentSpeed < limit) applySpeed(Math.min(limit,Math.round(currentSpeed*100+selectNumber('increment'))/100));
+      }
+    }),
     api.playerPositionChanged.on((args) => {
       if (destroyed) return;
       timeReadout.textContent = `${formatTime(args.currentTime)} / ${formatTime(args.endTime)}`;
@@ -541,7 +657,7 @@ export function mountPracticeView(options: PracticeViewOptions): {
   }
 
   playBtn.addEventListener('click', () => api.playPause());
-  stopBtn.addEventListener('click', () => api.stop());
+  stopBtn.addEventListener('click', () => { repeats=0; api.stop(); });
 
   countInBtn.addEventListener('click', () => {
     countInOn = !countInOn;
@@ -625,6 +741,7 @@ export function mountPracticeView(options: PracticeViewOptions): {
 
   applyTexBtn.addEventListener('click', () => loadTex(texEditor.value));
   resetTexBtn.addEventListener('click', () => {
+    if (studio) return refreshScore();
     texEditor.value = page.tex;
     loadTex(page.tex);
   });
