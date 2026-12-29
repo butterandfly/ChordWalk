@@ -2142,16 +2142,37 @@ body,
   touch-action:manipulation; cursor:pointer;
 }
 .jb-tools button[aria-pressed=true] { background:#146954; color:white; border-color:#146954 }
-.jb-speed { justify-content:center; font-variant-numeric:tabular-nums; font-size:.82rem }
-.jb-speed button { padding:0 8px }
 .jb-tools [data-stage] { margin-left:auto }
 .practice-layout.jb-stage {
   position:fixed; inset:0; z-index:1000; background:var(--bg-surface);
   padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
 }
-.jb-stage :is(.practice-header-strip,.single-todo-bar,.jb-speed) { display:none }
+.jb-stage :is(.practice-header-strip,.single-todo-bar) { display:none }
 .practice-layout:has(.jb-tools) .transport-group-right { flex-wrap:wrap }
 @media (max-width:740px) {
-  .jb-speed { flex-wrap:nowrap; overflow-x:auto; justify-content:flex-start; white-space:nowrap }
   .jb-tools { padding:4px 6px; gap:4px }
+}
+
+.transport-dock-clean .btn-stop {
+  min-width: 60px;
+  min-height: 50px;
+  font-size: 1.8rem;
+  line-height: 1;
+  touch-action: manipulation;
+}
+.dock-speed {
+  min-height: 44px;
+  padding: 0 6px;
+  font: inherit;
+  font-size: .86rem;
+  font-variant-numeric: tabular-nums;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  color: inherit;
+  background-color: var(--bg-surface);
+}
+.field-inline:has([data-step]) { grid-column: 1 / -1; }
+@media (min-width: 861px) and (max-width: 1090px) {
+  .transport-group-left:has(.dock-speed) .time-readout { display:none }
+  .transport-dock-clean:has(.dock-speed) .transport-group-right .btn { padding-inline:8px }
 }

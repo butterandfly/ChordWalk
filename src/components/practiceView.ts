@@ -120,17 +120,15 @@ export function mountPracticeView(options: PracticeViewOptions): {
       </div>` : ''}
       <div class="score-stage-slot"></div>
 
-      ${studio ? `<div class="jb-tools jb-speed">
-        <button data-step="-5">−5</button>
-        ${presets.map(p=>`<button data-rung-speed="${p/100}" aria-pressed="${currentSpeed===p/100}">${p}%</button>`).join('')}
-        <button data-step="5">+5</button><strong data-tempo>${effectiveBpm()} BPM</strong>
-      </div>` : ''}
       <section class="transport-dock transport-dock-clean" aria-label="乐谱播放控制栏">
         <div class="transport-group-left">
           <button type="button" class="btn btn-primary btn-play" disabled>
             <span class="play-label">加载音源…</span>
           </button>
           <button type="button" class="btn btn-icon btn-stop" disabled title="回到开头" aria-label="回到开头">↺</button>
+          ${studio ? `<select class="dock-speed" aria-label="播放速度">
+            ${presets.map(p => `<option value="${p/100}" ${currentSpeed===p/100?'selected':''}>${p}% · ${Math.round(page.baseBpm*p/100)} BPM</option>`).join('')}
+          </select>` : ''}
           <span class="time-readout">00:00 / 00:00</span>
         </div>
 
@@ -196,6 +194,7 @@ export function mountPracticeView(options: PracticeViewOptions): {
             <div class="sheet-display-grid">
               <label class="field-inline">
                 <span>速度</span>
+                ${studio ? '<button class="btn" data-step="-5">−5</button>' : ''}
                 <select class="select-control speed-select" aria-label="播放速度">
                   ${speedChoices
                     .map(
@@ -204,6 +203,7 @@ export function mountPracticeView(options: PracticeViewOptions): {
                     )
                     .join('')}
                 </select>
+                ${studio ? '<button class="btn" data-step="5">+5</button>' : ''}
               </label>
 
               <label class="field-inline">
@@ -279,6 +279,7 @@ export function mountPracticeView(options: PracticeViewOptions): {
   const settingsDrawer = container.querySelector('.settings-drawer') as HTMLElement;
   const settingsCloseBtn = container.querySelector('.btn-settings-close') as HTMLButtonElement;
   const speedSelect = container.querySelector('.speed-select') as HTMLSelectElement;
+  const dockSpeed = container.querySelector<HTMLSelectElement>('.dock-speed');
   const layoutSelect = container.querySelector('.layout-select') as HTMLSelectElement;
   const zoomSelect = container.querySelector('.zoom-select') as HTMLSelectElement;
   const loopBtn = container.querySelector('.btn-loop') as HTMLButtonElement;
@@ -308,11 +309,24 @@ export function mountPracticeView(options: PracticeViewOptions): {
   api.settings.display.scale = 1.0;
   api.updateSettings();
 
+  // Native looping skips alphaTab's count-in. For counted loops wait for
+  // the natural stop, then play again from the reset cursor.
+  let replayAfterStop = false;
+  function syncLoopMode(): void {
+    api.isLooping = loopOn && !countInOn;
+    if (!loopOn) replayAfterStop = false;
+  }
+
+  function showStart(): void {
+    api.uiFacade.stopScrolling(api.uiFacade.getScrollContainer());
+    shared.stageEl.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }
+
   function syncPlayerDefaults(): void {
     api.playbackSpeed = currentSpeed;
     api.metronomeVolume = metronomeOn ? 1 : 0;
     api.countInVolume = countInOn ? 1 : 0;
-    api.isLooping = loopOn;
+    syncLoopMode();
   }
 
   function syncAllToggleButtons(): void {
@@ -347,22 +361,19 @@ export function mountPracticeView(options: PracticeViewOptions): {
   function applySpeed(nextSpeed: number): void {
     repeats = 0;
     currentSpeed = nextSpeed;
-    const tempo = container.querySelector('[data-tempo]');
-    if (tempo) tempo.textContent = effectiveBpm()+' BPM';
-    container.querySelectorAll<HTMLElement>('[data-rung-speed]').forEach(btn =>
-      btn.setAttribute('aria-pressed',String(Number(btn.dataset.rungSpeed)===currentSpeed)));
     api.playbackSpeed = currentSpeed;
     if (bpmPill) {
       bpmPill.textContent = `${effectiveBpm()} BPM`;
     }
-    if (speedSelect) {
-      if (studio && !Array.from(speedSelect.options).some(o=>Number(o.value)===currentSpeed)) {
-        speedSelect.querySelector('[data-custom]')?.remove();
-        const opt = new Option(effectiveBpm()+' BPM',String(currentSpeed));
+    for (const select of [speedSelect, dockSpeed]) {
+      if (!select) continue;
+      select.querySelector('[data-custom]')?.remove();
+      if (!Array.from(select.options).some(o => Number(o.value) === currentSpeed)) {
+        const opt = new Option(`${Math.round(currentSpeed*100)}% · ${effectiveBpm()} BPM`, String(currentSpeed));
         opt.dataset.custom = 'true';
-        speedSelect.add(opt);
+        select.add(opt);
       }
-      speedSelect.value = String(currentSpeed);
+      select.value = String(currentSpeed);
     }
     container.querySelectorAll<HTMLElement>('[data-rung-val]').forEach((el) => {
       const val = Number(el.dataset.rungVal);
@@ -378,7 +389,7 @@ export function mountPracticeView(options: PracticeViewOptions): {
     if (loopInlineBtn) {
       loopInlineBtn.setAttribute('aria-pressed', String(loopOn));
     }
-    api.isLooping = loopOn;
+    syncLoopMode();
   }
 
   function syncLadderChecks(): void {
@@ -533,6 +544,7 @@ export function mountPracticeView(options: PracticeViewOptions): {
     }
   }
   function refreshScore() {
+    replayAfterStop = false;
     api.stop();
     api.playbackRange = null;
     repeats = 0;
@@ -622,12 +634,20 @@ export function mountPracticeView(options: PracticeViewOptions): {
     api.playerStateChanged.on((args) => {
       if (destroyed) return;
       const isPlaying = args.state === synth.PlayerState.Playing;
+      if (args.stopped && replayAfterStop) {
+        replayAfterStop = false;
+        if (api.playbackRange?.startTick) api.scrollToCursor();
+        else showStart();
+        api.play();
+        return;
+      }
       playLabel.textContent = isPlaying ? '⏸ 暂停' : '▶ 播放';
     }),
 
     api.playerFinished.on(()=>{
-      if (destroyed || !studio) return;
-      if (!loopOn && studio.concert) {
+      if (destroyed) return;
+      replayAfterStop = loopOn && countInOn;
+      if (!loopOn && studio?.concert) {
         requestAnimationFrame(()=>{ if(!destroyed) playLabel.textContent='▶ 再演一次'; });
       }
       if (loopOn && auto?.checked && ++repeats >= selectNumber('every')) {
@@ -657,12 +677,21 @@ export function mountPracticeView(options: PracticeViewOptions): {
   }
 
   playBtn.addEventListener('click', () => api.playPause());
-  stopBtn.addEventListener('click', () => { repeats=0; api.stop(); });
+  stopBtn.addEventListener('click', () => {
+    repeats = 0;
+    replayAfterStop = false;
+    api.playbackRange = null;
+    api.clearPlaybackRangeHighlight();
+    api.stop();
+    showStart();
+    timeReadout.textContent = '00:00 / ' + timeReadout.textContent.split(' / ')[1];
+  });
 
   countInBtn.addEventListener('click', () => {
     countInOn = !countInOn;
     countInBtn.setAttribute('aria-pressed', String(countInOn));
     api.countInVolume = countInOn ? 1 : 0;
+    syncLoopMode();
   });
 
   metronomeBtn.addEventListener('click', () => {
@@ -709,6 +738,7 @@ export function mountPracticeView(options: PracticeViewOptions): {
   settingsCloseBtn.addEventListener('click', () => setDrawerVisible(false));
   sheetBackdrop.addEventListener('click', () => setDrawerVisible(false));
 
+  dockSpeed?.addEventListener('change', () => applySpeed(Number(dockSpeed.value)));
   speedSelect.addEventListener('change', () => {
     applySpeed(Number(speedSelect.value));
   });
@@ -751,7 +781,7 @@ export function mountPracticeView(options: PracticeViewOptions): {
       setDrawerVisible(false);
       return;
     }
-    if (e.code === 'Space' && document.activeElement?.tagName !== 'TEXTAREA') {
+    if (e.code === 'Space' && !document.activeElement?.matches('textarea,select,input,button')) {
       e.preventDefault();
       if (!playBtn.disabled) {
         api.playPause();
