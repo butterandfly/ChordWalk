@@ -1,6 +1,7 @@
-export type TopSection = 'home' | 'catalog' | 'library';
+export type TopSection = 'home' | 'daily' | 'catalog' | 'library';
 
 export type AppRoute =
+  | { kind: 'daily' }
   | { kind: 'home' }
   | { kind: 'catalog' }
   | { kind: 'library' }
@@ -28,6 +29,7 @@ export function parseHashRoute(hash: string): AppRoute | null {
   }
 
   if (segments.length === 1) {
+    if (segments[0] === 'daily') return { kind: 'daily' };
     if (segments[0] === 'home') return { kind: 'home' };
     if (segments[0] === 'catalog') return { kind: 'catalog' };
     if (segments[0] === 'library') return { kind: 'library' };
@@ -51,6 +53,7 @@ export function parseHashRoute(hash: string): AppRoute | null {
 
 export function formatHashRoute(route: AppRoute): string {
   switch (route.kind) {
+    case 'daily': return '#/daily';
     case 'home':
       return '#/home';
     case 'catalog':

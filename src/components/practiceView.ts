@@ -12,6 +12,9 @@ export interface PracticeViewOptions {
   onToggleTodo: (todoId: string) => void;
   onPrevPage?: () => void;
   onNextPage?: () => void;
+  assessment?: boolean;
+  onRunState?: (state:"start"|"pause"|"rewind")=>void;
+  onRound?: (bpm:number)=>void;
   hideHeader?: boolean;
   hideTodoFooter?: boolean;
 }
@@ -40,6 +43,10 @@ export function mountPracticeView(options: PracticeViewOptions): {
   let fingers = true;
   let repeats = 0;
   const presets = [40,50,60,70,80,90,100,110,120];
+  let playingRound = false;
+  let cleanRun = true;
+  let startTime = 0;
+  let minSpeed = page.defaultSpeed;
   let completed = options.isCompleted;
   let completedMap = options.completedTodos ?? {};
   let currentSpeed = page.defaultSpeed;
@@ -280,6 +287,11 @@ export function mountPracticeView(options: PracticeViewOptions): {
   const settingsCloseBtn = container.querySelector('.btn-settings-close') as HTMLButtonElement;
   const speedSelect = container.querySelector('.speed-select') as HTMLSelectElement;
   const dockSpeed = container.querySelector<HTMLSelectElement>('.dock-speed');
+  if (dockSpeed && !Array.from(dockSpeed.options).some(o=>Number(o.value)===currentSpeed)) {
+    const custom = new Option(effectiveBpm()+" BPM",String(currentSpeed),true,true);
+    custom.dataset.custom = "true";
+    dockSpeed.add(custom);
+  }
   const layoutSelect = container.querySelector('.layout-select') as HTMLSelectElement;
   const zoomSelect = container.querySelector('.zoom-select') as HTMLSelectElement;
   const loopBtn = container.querySelector('.btn-loop') as HTMLButtonElement;
@@ -361,6 +373,7 @@ export function mountPracticeView(options: PracticeViewOptions): {
   function applySpeed(nextSpeed: number): void {
     repeats = 0;
     currentSpeed = nextSpeed;
+    minSpeed = Math.min(minSpeed, currentSpeed);
     api.playbackSpeed = currentSpeed;
     if (bpmPill) {
       bpmPill.textContent = `${effectiveBpm()} BPM`;
@@ -634,6 +647,19 @@ export function mountPracticeView(options: PracticeViewOptions): {
     api.playerStateChanged.on((args) => {
       if (destroyed) return;
       const isPlaying = args.state === synth.PlayerState.Playing;
+      if (isPlaying && !playingRound) {
+        playingRound = true;
+        startTime = performance.now();
+        minSpeed = currentSpeed;
+        if (cleanRun) options.onRunState?.('start');
+      } else if (!isPlaying) {
+        if (args.stopped) cleanRun = true;
+        else if (playingRound) {
+          cleanRun = false;
+          options.onRunState?.('pause');
+        }
+        playingRound = false;
+      }
       if (args.stopped && replayAfterStop) {
         replayAfterStop = false;
         if (api.playbackRange?.startTick) api.scrollToCursor();
@@ -646,6 +672,14 @@ export function mountPracticeView(options: PracticeViewOptions): {
 
     api.playerFinished.on(()=>{
       if (destroyed) return;
+      if (options.onRound && cleanRun && !api.playbackRange) {
+        const duration = (api.score?.masterBars.length ?? 0)*240000/effectiveBpm();
+        if (performance.now()-startTime >= duration-350) {
+          options.onRound(Math.round(minSpeed*page.baseBpm));
+        }
+      }
+      startTime = performance.now();
+      minSpeed = currentSpeed;
       replayAfterStop = loopOn && countInOn;
       if (!loopOn && studio?.concert) {
         requestAnimationFrame(()=>{ if(!destroyed) playLabel.textContent='▶ 再演一次'; });
@@ -682,6 +716,7 @@ export function mountPracticeView(options: PracticeViewOptions): {
     replayAfterStop = false;
     api.playbackRange = null;
     api.clearPlaybackRangeHighlight();
+    options.onRunState?.("rewind");
     api.stop();
     showStart();
     timeReadout.textContent = '00:00 / ' + timeReadout.textContent.split(' / ')[1];
@@ -790,6 +825,13 @@ export function mountPracticeView(options: PracticeViewOptions): {
   };
   window.addEventListener('keydown', onKeyDown);
 
+  if (options.assessment) {
+    layout.classList.add('daily-exam');
+    shared.stageEl.classList.add('daily-locked');
+    api.settings.player.enableUserInteraction = false;
+    api.updateSettings();
+  }
+
   // Initial load
   if (shared.isReady()) {
     playBtn.disabled = false;
@@ -825,6 +867,11 @@ export function mountPracticeView(options: PracticeViewOptions): {
         api.playbackRange = null;
       } catch {
         // Ignore cleanup errors
+      }
+      if (options.assessment) {
+        shared.stageEl.classList.remove('daily-locked');
+        api.settings.player.enableUserInteraction = true;
+        api.updateSettings();
       }
       shared.stageEl.remove();
     },

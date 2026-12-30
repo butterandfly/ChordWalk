@@ -1,3 +1,4 @@
+import { mountDaily } from './components/dailyView';
 import './style.css';
 import {
   CURRICULUM_NODES,
@@ -13,6 +14,7 @@ import {
   exportProgressJson,
   importProgressJson,
   loadProgress,
+  saveProgress,
   setLastVisited,
   toggleSongReviewed,
   toggleTodoCompletion,
@@ -43,6 +45,7 @@ interface SidebarNavItem {
 
 const SIDEBAR_NAV_ITEMS: SidebarNavItem[] = [
   { id: 'home', label: '我的练琴', icon: '▶' },
+  { id: 'daily', label: '每日基本功', icon: '♬' },
   { id: 'catalog', label: '全部单元', icon: '◈' },
   { id: 'library', label: '曲目库', icon: '♪' },
 ];
@@ -262,6 +265,7 @@ function getShellTitle(route: Exclude<AppRoute, { kind: 'node' }>, unit?: Learni
   switch (route.kind) {
     case 'home':
       return '我的练琴';
+    case 'daily': return '每日基本功';
     case 'catalog':
       return '全部单元';
     case 'library':
@@ -300,6 +304,11 @@ function renderShellRoute(route: Exclude<AppRoute, { kind: 'node' }>, unit?: Lea
   bindSidebarEvents();
   const stage = document.getElementById('appContentStage') as HTMLDivElement;
 
+  if (route.kind === 'daily') {
+    const diary = progress.daily ??= {minutes:12,entries:[]};
+    cleanupView = mountDaily(stage, diary, () => saveProgress(progress));
+    return;
+  }
   if (route.kind === 'home') {
     renderDashboardView(stage, {
       progress,

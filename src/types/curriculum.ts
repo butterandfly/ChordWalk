@@ -141,6 +141,7 @@ export interface LearningUnit {
 }
 
 export interface UserProgress {
+  daily?: import('../content/daily').Diary;
   completedTodos: Record<string, boolean>;
   reviewedSongs: Record<string, boolean>;
   enrolledUnitIds: string[];
