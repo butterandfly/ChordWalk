@@ -72,6 +72,7 @@ function normalizeProgress(parsed: Partial<UserProgress>): {
   return {
     progress: {
       daily: parsed.daily && Array.isArray(parsed.daily.entries) ? {
+        key: parsed.daily.key==="C"?"C":"Em",
         minutes: [5,12,20].includes(parsed.daily.minutes) ? parsed.daily.minutes : 12,
         entries: parsed.daily.entries.filter(e => e && typeof e.id === 'string' &&
           Number.isInteger(e.day) && Number.isFinite(e.bpm) && ['practice','pass','retry'].includes(e.result)),

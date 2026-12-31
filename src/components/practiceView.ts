@@ -13,6 +13,7 @@ export interface PracticeViewOptions {
   onPrevPage?: () => void;
   onNextPage?: () => void;
   assessment?: boolean;
+  beatsPerBar?: number;
   onRunState?: (state:"start"|"pause"|"rewind")=>void;
   onRound?: (bpm:number)=>void;
   hideHeader?: boolean;
@@ -673,7 +674,7 @@ export function mountPracticeView(options: PracticeViewOptions): {
     api.playerFinished.on(()=>{
       if (destroyed) return;
       if (options.onRound && cleanRun && !api.playbackRange) {
-        const duration = (api.score?.masterBars.length ?? 0)*240000/effectiveBpm();
+        const duration = (api.score?.masterBars.length ?? 0)*(options.beatsPerBar??4)*60000/effectiveBpm();
         if (performance.now()-startTime >= duration-350) {
           options.onRound(Math.round(minSpeed*page.baseBpm));
         }

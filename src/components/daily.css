@@ -15,3 +15,4 @@
 .daily-player { flex:1; display:flex; flex-direction:column; min-height:0 }
 .daily-exam :is(.jb-tools,.dock-speed,.btn-settings-open,.btn-loop-inline,.btn-countin) { display:none }
 .daily-locked .alphatab-host { pointer-events:none }
+.minor-player :is(.dock-speed,.jb-auto,.field-inline:has(.speed-select)) { display:none }

@@ -7,7 +7,7 @@ const bass = (n:number) => n-14;
 const voicings = [[0,2,4],[1,3,5],[-1,2,4],[0,3,5],[-1,1,4],[0,2,5],[-1,1,3]];
 const chord = (notes:number[]) => '('+notes.map(pitch).join(' ')+')';
 type Bar = { root:number; right:string; left:string };
-export type Drill = { id:string; title:string; bpm:number; cue:string; bars:Bar[] };
+export type Drill = { compound?:boolean; id:string; title:string; bpm:number; cue:string; bars:Bar[] };
 const rest = 'r.1';
 
 function scale(hands:string):Bar[] {
@@ -78,7 +78,7 @@ export function dailyScore(drill:Drill, exam=false) {
 }
 
 export type Entry={day:number; id:string; bpm:number; result:'practice'|'retry'|'pass'};
-export type Diary={minutes:number; entries:Entry[]};
+export type Diary={key?:"Em"|"C";minutes:number; entries:Entry[]};
 export function today() {
   const d=new Date();
   return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000;
